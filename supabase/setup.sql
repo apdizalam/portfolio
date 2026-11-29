@@ -377,3 +377,11 @@ alter table public.education add column if not exists link_url text not null def
 update public.education
 set link_url = 'https://coursera.org/share/9c29cb7719bc051234d4035d724a51f1'
 where (school ilike 'Meta' or degree ilike '%Meta Full Stack%') and link_url = '';
+
+-- =====================================================================
+-- New cover image for Shaba Water Billing System (run once in Supabase → SQL Editor,
+-- with "Database" selected, not "Logs"). Safe to run more than once.
+-- =====================================================================
+update public.projects
+set image_url = $q$/assets/shaba-cover.webp$q$, updated_at = now()
+where slug = $q$shaba-billing-system$q$;
