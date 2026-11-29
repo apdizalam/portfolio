@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Education } from "@/lib/types";
 import { db, dbError, refreshSite, uploadImage } from "@/components/admin/helpers";
-import { safeUrl } from "@/lib/utils";
+import { isHttps, safeUrl } from "@/lib/utils";
 import { PageHead, StatusText, useStatus } from "@/components/admin/ui";
 import { ArrowDownIcon, ArrowUpIcon, PlusIcon, TrashIcon } from "@/components/Icons";
 
@@ -29,12 +29,17 @@ export default function EducationAdminPage() {
 
   async function saveAll() {
     if (rows.some((r) => !r.school.trim())) return st.fail("Every entry needs a school name.");
+    const badLink = rows.find((r) => r.link_url?.trim() && !isHttps(r.link_url.trim()));
+    if (badLink) return st.fail(`"${badLink.school}": the verification link must start with https://`);
     setBusy(true);
     st.info("Saving…");
     try {
       for (const [i, r] of rows.entries()) {
         const row: Record<string, unknown> = { school: r.school.trim(), degree: r.degree.trim(), dates: r.dates.trim(), place: r.place.trim(), sort: i };
         if (r.logo_url !== undefined) row.logo_url = r.logo_url;
+        if (r.link_url !== undefined) {
+          row.link_url = r.link_url.trim();
+        }
         const { error } = r.id ? await db().from("education").update(row).eq("id", r.id) : await db().from("education").insert(row);
         if (error) throw new Error(error.message);
       }
@@ -104,6 +109,12 @@ export default function EducationAdminPage() {
                   onChange={(e) => setRows(rows.map((x, j) => (j === i ? { ...x, [k]: e.target.value } : x)))} />
               </div>
             ))}
+            <div className="d-field d-full">
+              <label htmlFor={`edu-${i}-link`}>Verification link <span className="d-hint">(optional — e.g. your Coursera certificate page)</span></label>
+              <input id={`edu-${i}-link`} type="url" inputMode="url" maxLength={500} placeholder="https://coursera.org/share/…" value={r.link_url ?? ""}
+                onChange={(e) => setRows(rows.map((x, j) => (j === i ? { ...x, link_url: e.target.value } : x)))} />
+              <span className="d-hint">When set, the entry on your site gets a &quot;Verify certificate&quot; button that opens this page.</span>
+            </div>
             <div className="d-field d-full">
               <label htmlFor={`edu-${i}-logo`}>Logo <span className="d-hint">(the institution&apos;s real logo — optional)</span></label>
               <div className="d-file">

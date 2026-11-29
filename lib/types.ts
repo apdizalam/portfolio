@@ -24,6 +24,8 @@ export type Education = {
   place: string;
   sort: number;
   logo_url?: string;
+  /** Optional https link, e.g. a page where the credential can be verified */
+  link_url?: string;
 };
 
 export type Experience = {
