@@ -97,7 +97,7 @@
       "summary": "Shaba Water Billing System is a full-stack water-utility platform for managing customers, meter readings, bills and payments, with a mobile app for customers and a web dashboard for administrators and managers.",
       "repo": "shaba-billing-system",
       "live": "https://shaba-billing-system.vercel.app",
-      "image": "assets/shaba.png",
+      "image": "assets/shaba-cover.webp",
       "tags": [
         "React Native",
         "Expo",
