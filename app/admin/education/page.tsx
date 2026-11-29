@@ -113,7 +113,7 @@ export default function EducationAdminPage() {
               <label htmlFor={`edu-${i}-link`}>Verification link <span className="d-hint">(optional — e.g. your Coursera certificate page)</span></label>
               <input id={`edu-${i}-link`} type="url" inputMode="url" maxLength={500} placeholder="https://coursera.org/share/…" value={r.link_url ?? ""}
                 onChange={(e) => setRows(rows.map((x, j) => (j === i ? { ...x, link_url: e.target.value } : x)))} />
-              <span className="d-hint">When set, the entry on your site gets a &quot;Verify certificate&quot; button that opens this page.</span>
+              <span className="d-hint">When set, the name on your site becomes a link that opens this page.</span>
             </div>
             <div className="d-field d-full">
               <label htmlFor={`edu-${i}-logo`}>Logo <span className="d-hint">(the institution&apos;s real logo — optional)</span></label>
