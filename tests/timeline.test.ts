@@ -39,6 +39,18 @@ describe("Education & Experience order", () => {
   });
 });
 
+describe("Verification link", () => {
+  it("passes an https link through", () => {
+    const link = "https://coursera.org/share/9c29cb7719bc051234d4035d724a51f1";
+    const item = buildTimeline([{ ...meta, link_url: link }], [])[0];
+    expect(item.kind === "education" && item.link).toBe(link);
+  });
+  it("no link, or an unsafe one, means no button", () => {
+    const items = buildTimeline([amoud, edu({ id: 8, link_url: "javascript:alert(1)" }), edu({ id: 9, link_url: "http://example.com" })], []);
+    expect(items.map((i) => i.kind === "education" && i.link)).toEqual(["", "", ""]);
+  });
+});
+
 describe("Logos", () => {
   it("passes real logo paths through", () => {
     const items = buildTimeline([amoud, meta], [volunteer]);

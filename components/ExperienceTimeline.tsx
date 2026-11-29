@@ -60,11 +60,20 @@ export default function ExperienceTimeline({ experience, education }: { experien
           <li key={item.key} className="timeline__item" data-kind="education">
             <OrgLogo src={item.logo} name={item.data.school} kind="education" />
             <div className="timeline__body">
-              <h3>{item.data.school}</h3>
+              <h3>
+                {item.link ? <a href={item.link} target="_blank" rel="noopener noreferrer">{item.data.school}</a> : item.data.school}
+              </h3>
               {(item.data.dates || item.data.place) && (
                 <p className="meta">{[item.data.dates, item.data.place].filter(Boolean).join(" • ")}</p>
               )}
               {item.data.degree && <p>{item.data.degree}</p>}
+              {item.link && (
+                <a className="xp__verify" href={item.link} target="_blank" rel="noopener noreferrer" aria-label={`Verify ${item.data.degree || item.data.school} (opens in a new tab)`}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z" /><path d="m9 12 2 2 4-4" /></svg>
+                  Verify certificate
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                </a>
+              )}
             </div>
           </li>
         ) : (
