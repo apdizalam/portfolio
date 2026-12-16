@@ -6,9 +6,28 @@ import Background from "@/components/Background";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const caveat = Caveat({ subsets: ["latin"], weight: ["600"], variable: "--font-caveat", display: "swap" });
 
+const SITE_TITLE = "Abdisalam Mohamed Muhumed — Portfolio";
+const SITE_DESCRIPTION = "Full-Stack Software Engineer & AI Enthusiast based in Borama, Somaliland.";
+// Share preview (1200×630) with the profile photo, used by WhatsApp, LinkedIn, X, Facebook…
+const OG_IMAGE = { url: "/og-image.png", width: 1200, height: 630, alt: "Abdisalam Mohamed Muhumed — Full-Stack Software Engineer & AI Enthusiast" };
+
 export const metadata: Metadata = {
-  title: "Abdisalam Mohamed Muhumed — Portfolio",
-  description: "Full-Stack Software Engineer & AI Enthusiast based in Borama, Somaliland.",
+  metadataBase: new URL("https://www.abdisalam.me"),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    siteName: "Abdisalam Mohamed Muhumed",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE],
+  },
   // Cropped from the profile photo (public/favicon.ico has 16, 32 and 48 px)
   icons: {
     icon: [
