@@ -9,6 +9,15 @@ const caveat = Caveat({ subsets: ["latin"], weight: ["600"], variable: "--font-c
 export const metadata: Metadata = {
   title: "Abdisalam Mohamed Muhumed — Portfolio",
   description: "Full-Stack Software Engineer & AI Enthusiast based in Borama, Somaliland.",
+  // Cropped from the profile photo (public/favicon.ico has 16, 32 and 48 px)
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
 };
 
 export const viewport: Viewport = {
