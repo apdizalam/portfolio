@@ -1,9 +1,48 @@
 "use client";
+
 import { useState } from "react";
+import { GithubIcon, LinkedinIcon, MailIcon, PhoneIcon } from "./Icons";
 
-const CONTACT_EMAIL = "abdisalammoh8@gmail.com";
+const topics = ["Collaboration", "Job opportunity", "Just saying hi"];
 
-export default function ContactForm({ linkedin, email: publicEmail = "", phone = "" }: { linkedin: string; email?: string; phone?: string }) {
+function CopyDetail({ label, value, href, icon }: {
+  label: string; value: string; href: string; icon: React.ReactNode;
+}) {
+  const [feedback, setFeedback] = useState("");
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(value);
+      setFeedback("Copied!");
+    } catch {
+      setFeedback("Select and copy manually");
+    }
+    window.setTimeout(() => setFeedback(""), 2400);
+  }
+  return (
+    <div className="contact__detail">
+      <span className="contact__symbol">{icon}</span>
+      <div>
+        <span>{label}</span>
+        <a href={href}>{value}</a>
+      </div>
+      <button type="button" onClick={copy} aria-label={`Copy ${label}`} title={`Copy ${label}`}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+          <rect x="8" y="8" width="13" height="13" rx="3" />
+          <path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1" />
+        </svg>
+      </button>
+      <span className="contact__feedback" role="status">{feedback}</span>
+    </div>
+  );
+}
+
+export default function ContactForm({ linkedin, github, email: publicEmail, phone }: {
+  linkedin: string; github: string; email?: string; phone?: string;
+}) {
+  const address = publicEmail?.trim() || "abdisalammoh8@gmail.com";
+  const number = phone?.trim() || "+252 63 317 3144";
+  const digits = number.replace(/\D/g, "").replace(/^00/, "");
+  const whatsapp = digits.length === 9 ? "252" + digits : digits;
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [msg, setMsg] = useState("");
   const [mailto, setMailto] = useState("");
@@ -16,8 +55,11 @@ export default function ContactForm({ linkedin, email: publicEmail = "", phone =
 
     const name = (data.name || "").trim();
     const email = (data.email || "").trim();
-    const message = (data.message || "").trim();
-    if (!name || !email || !message) { setState("error"); setMailto(""); return setMsg("Please fill in your name, email and description."); }
+    const body = (data.message || "").trim();
+    const subject = (data.subject || "").trim();
+    const topic = topics.includes(data.topic) ? data.topic : topics[0];
+    const message = `${topic}${subject ? ` — ${subject}` : ""}\n\n${body}`;
+    if (!name || !email || !body) { setState("error"); setMailto(""); return setMsg("Please fill in your name, email and message."); }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setState("error"); setMailto(""); return setMsg("Please enter a valid email address."); }
 
     setState("sending");
@@ -36,7 +78,7 @@ export default function ContactForm({ linkedin, email: publicEmail = "", phone =
       setMsg("Thanks! Your message has been sent. I'll get back to you soon.");
     } catch {
       // Backup: open the visitor's email app with the message already written
-      const link = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Portfolio message from ${name}`)}&body=${encodeURIComponent(`${message}\n\n— ${name} (${email})`)}`;
+      const link = `mailto:${address}?subject=${encodeURIComponent(`${subject || topic} — ${name}`)}&body=${encodeURIComponent(`${message}\n\n— ${name} (${email})`)}`;
       setState("error");
       setMailto(link);
       setMsg("The form couldn't send right now. ");
@@ -46,43 +88,66 @@ export default function ContactForm({ linkedin, email: publicEmail = "", phone =
 
   return (
     <div className="card contact">
-      <span className="contact__badge">Contact</span>
-      <h3 className="contact__title">Get in Touch</h3>
-      <p>
-        Want to work together or just say hi? Send me a message below
-        {linkedin ? <> or reach out <a href={linkedin} target="_blank" rel="noopener">on LinkedIn</a></> : null}, and I&apos;ll respond as soon as I can.
-      </p>
-      <form className="contact-form" onSubmit={onSubmit} noValidate>
+      <div className="contact__intro">
+        <h2 className="contact__title">Get in <span>touch.</span></h2>
+        <p>Have a project in mind or just want to say hi?</p>
+        <div className="contact__details">
+          <CopyDetail label="Email" value={address} href={`mailto:${address}`} icon={<MailIcon />} />
+          <CopyDetail label="Phone / WhatsApp" value={number} href={`tel:+${whatsapp}`} icon={<PhoneIcon />} />
+        </div>
+        <h3 className="contact__connect">Connect with me</h3>
+        <div className="socials">
+          {github && <a aria-label="GitHub" title="GitHub" href={github} target="_blank" rel="noopener noreferrer"><GithubIcon /></a>}
+          {linkedin && <a aria-label="LinkedIn" title="LinkedIn" href={linkedin} target="_blank" rel="noopener noreferrer"><LinkedinIcon /></a>}
+          <a aria-label="WhatsApp" title="WhatsApp" href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path fillRule="evenodd" d="M12 1a11 11 0 0 0-9.55 16.46L1 23l5.7-1.46A11 11 0 1 0 12 1Zm0 1.9a9.1 9.1 0 1 1-4.7 16.89l-.33-.2-3.3.85.86-3.22-.23-.37A9.1 9.1 0 0 1 12 2.9Z" />
+              <path d="M8.1 6.7c-.5 0-1.7 1.1-1.7 2.8 0 2.5 4.2 7.8 8.3 7.8 1.5 0 2.8-1 2.8-2.4 0-.4-2.6-1.7-3-1.7-.4 0-1 1.4-1.5 1.4-.9 0-3.6-2.4-3.6-3.2 0-.4 1.2-1.2 1.2-1.7l-1.1-2.6c-.2-.4-.6-.4-1.4-.4Z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+      <form className="contact-form" onSubmit={onSubmit}>
+        <h3 className="field--full">Send a message</h3>
+        <fieldset className="field--full contact__topics">
+          <legend>What’s this about?</legend>
+          <div>
+            {topics.map((topic, i) => (
+              <label key={topic}>
+                <input type="radio" name="topic" value={topic} defaultChecked={i === 0} />
+                {topic}
+              </label>
+            ))}
+          </div>
+        </fieldset>
         <div className="field">
-          <label htmlFor="cf-name">Name</label>
-          <input id="cf-name" name="name" type="text" autoComplete="name" required maxLength={100} />
+          <label htmlFor="cf-name">Name *</label>
+          <input id="cf-name" name="name" autoComplete="name" placeholder="Your full name" required maxLength={100} />
         </div>
         <div className="field">
-          <label htmlFor="cf-email">Email</label>
-          <input id="cf-email" name="email" type="email" autoComplete="email" required maxLength={150} />
+          <label htmlFor="cf-email">Email *</label>
+          <input id="cf-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required maxLength={150} />
         </div>
         <div className="field field--full">
-          <label htmlFor="cf-message">Description</label>
-          <textarea id="cf-message" name="message" rows={5} required maxLength={5000} />
+          <label htmlFor="cf-subject">Subject</label>
+          <input id="cf-subject" name="subject" placeholder="Optional" maxLength={120} />
+        </div>
+        <div className="field field--full">
+          <label htmlFor="cf-message">Message *</label>
+          <textarea id="cf-message" name="message" rows={4} placeholder="Write your message here…" required maxLength={4850} />
         </div>
         <input type="text" name="website" className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
         <div className="field--full contact-form__footer">
-          <button type="submit" className="btn btn--solid contact-form__submit" disabled={state === "sending"}>
-            {state === "sending" ? "Sending…" : "Send message"}
+          <span>I’ll get back to you as soon as I can.</span>
+          <button type="submit" className="btn contact-form__submit" disabled={state === "sending"}>
+            {state === "sending" ? "Sending…" : <>Send message <span aria-hidden="true">→</span></>}
           </button>
-          <p className={`form-status${state === "sent" ? " is-success" : state === "error" ? " is-error" : ""}`} role="status" aria-live="polite">
-            {msg}
-            {mailto && <><a href={mailto} style={{ textDecoration: "underline" }}>Send it from your email app instead</a> (your message is already filled in).</>}
-          </p>
         </div>
-      </form>
-      {(publicEmail || phone) && (
-        <p className="contact__direct">
-          {publicEmail && <>Or email <a href={`mailto:${publicEmail}`}>{publicEmail}</a></>}
-          {publicEmail && phone && " · "}
-          {phone && <>Call <a href={`tel:${phone.replace(/[^+d]/g, "")}`}>{phone}</a></>}
+        <p className={`field--full form-status${state === "sent" ? " is-success" : state === "error" ? " is-error" : ""}`} role="status">
+          {msg}
+          {mailto && <a href={mailto}>Send it from your email app instead</a>}
         </p>
-      )}
+      </form>
     </div>
   );
 }
