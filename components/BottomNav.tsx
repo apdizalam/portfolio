@@ -7,7 +7,7 @@ const ITEMS = [
   { id: "home", label: "Home", Icon: HomeIcon },
   { id: "about", label: "About", Icon: UserIcon },
   { id: "projects", label: "Projects", Icon: GridIcon },
-  { id: "skills", label: "Skills", Icon: AtomIcon },
+  { id: "skills", label: "Tech Stack", Icon: AtomIcon },
   { id: "contact", label: "Contact", Icon: MailIcon },
 ];
 
