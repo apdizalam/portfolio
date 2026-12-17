@@ -5,7 +5,7 @@ import Reveal from "@/components/Reveal";
 import Hero from "@/components/Hero";
 import RichText from "@/components/RichText";
 import GitHubActivity from "@/components/GitHubActivity";
-import SkillChip from "@/components/SkillChip";
+import TechStack from "@/components/TechStack";
 import ProjectsGrid from "@/components/ProjectsGrid";
 import ContactForm from "@/components/ContactForm";
 import BottomNav from "@/components/BottomNav";
@@ -57,10 +57,8 @@ export default async function Home() {
         )}
 
         <Reveal id="skills" className="section">
-          <h2 className="section__title">Skills</h2>
-          <ul className="chips">
-            {skills.map((s) => <SkillChip key={s.id} name={s.name} icon={s.icon} />)}
-          </ul>
+          <h2 className="section__title">Tech Stack</h2>
+          <TechStack skills={skills} />
         </Reveal>
 
         <Reveal id="projects" className="section">

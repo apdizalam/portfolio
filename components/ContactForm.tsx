@@ -102,6 +102,18 @@ export default function ContactForm({ linkedin, github, email: publicEmail, phon
         <div className="socials">
           {github && <a aria-label="GitHub" title="GitHub" href={github} target="_blank" rel="noopener noreferrer"><GithubIcon /></a>}
           {linkedin && <a aria-label="LinkedIn" title="LinkedIn" href={linkedin} target="_blank" rel="noopener noreferrer"><LinkedinIcon /></a>}
+          <a aria-label="Instagram" title="Instagram" href="https://www.instagram.com/abdizalan_mohamed" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4.25" />
+              <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+          <a aria-label="X" title="X" href="https://x.com/apdisalaam61" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path fillRule="evenodd" d="M2 2h6.4l5.1 6.9L19.4 2H22l-7.3 8.5L22.9 22h-6.4l-5.6-7.6L4.4 22H1.8l7.9-9.2L2 2Zm3.6 1.8 11.8 16.4h2L7.5 3.8Z" />
+            </svg>
+          </a>
           <a aria-label="WhatsApp" title="WhatsApp" href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path fillRule="evenodd" d="M12 1a11 11 0 0 0-9.55 16.46L1 23l5.7-1.46A11 11 0 1 0 12 1Zm0 1.9a9.1 9.1 0 1 1-4.7 16.89l-.33-.2-3.3.85.86-3.22-.23-.37A9.1 9.1 0 0 1 12 2.9Z" />
