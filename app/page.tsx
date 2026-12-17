@@ -74,7 +74,7 @@ export default async function Home() {
         </Reveal>
 
         <Reveal id="contact" className="section contact-section">
-          <ContactForm linkedin={isHttps(profile.linkedin) ? profile.linkedin : ""} email={profile.public_email || ""} phone={profile.phone || ""} />
+          <ContactForm github={isHttps(profile.github) ? profile.github : ""} linkedin={isHttps(profile.linkedin) ? profile.linkedin : ""} email={profile.public_email || ""} phone={profile.phone || ""} />
         </Reveal>
 
         <footer className="footer">© {new Date().getFullYear()} {[profile.name, profile.name_accent].filter(Boolean).join(" ")}</footer>
