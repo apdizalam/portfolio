@@ -42,7 +42,9 @@ export default function ContactForm({ linkedin, github, email: publicEmail, phon
   const address = publicEmail?.trim() || "abdisalammoh8@gmail.com";
   const number = phone?.trim() || "+252 63 317 3144";
   const digits = number.replace(/\D/g, "").replace(/^00/, "");
-  const whatsapp = digits.length === 9 ? "252" + digits : digits;
+  const international = /^(\+|00)/.test(number);
+  const whatsapp = !international && digits.length === 9 ? "252" + digits : digits;
+  const dial = international || whatsapp.length > 9 ? "+" + whatsapp : digits;
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [msg, setMsg] = useState("");
   const [mailto, setMailto] = useState("");
@@ -62,6 +64,7 @@ export default function ContactForm({ linkedin, github, email: publicEmail, phon
     if (!name || !email || !body) { setState("error"); setMailto(""); return setMsg("Please fill in your name, email and message."); }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setState("error"); setMailto(""); return setMsg("Please enter a valid email address."); }
 
+    setMailto("");
     setState("sending");
     setMsg("");
     try {
@@ -93,7 +96,7 @@ export default function ContactForm({ linkedin, github, email: publicEmail, phon
         <p>Have a project in mind or just want to say hi?</p>
         <div className="contact__details">
           <CopyDetail label="Email" value={address} href={`mailto:${address}`} icon={<MailIcon />} />
-          <CopyDetail label="Phone / WhatsApp" value={number} href={`tel:+${whatsapp}`} icon={<PhoneIcon />} />
+          <CopyDetail label="Phone / WhatsApp" value={number} href={`tel:${dial}`} icon={<PhoneIcon />} />
         </div>
         <h3 className="contact__connect">Connect with me</h3>
         <div className="socials">
