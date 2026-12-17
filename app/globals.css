@@ -1403,7 +1403,8 @@ html, body { font-family: var(--font); }
 @media (prefers-reduced-motion: reduce) { .xp__title-link, .xp__title-link svg { transition: none; } .xp__title-link:hover svg { transform: none; } }
 
 /* Tech stack */
-.stack { padding: 4px clamp(16px, 3.5vw, 26px); }
+.stack__group:first-child { padding-top: 0; }
+.stack__subtitle { margin: -5px 0 12px; font-size: 13px; color: var(--muted); }
 .stack__group { padding: 17px 0; }
 .stack__group + .stack__group { border-top: 1px solid var(--border); }
 .stack__group h3 { font-size: 14px; font-weight: 600; margin: 0 0 10px; }

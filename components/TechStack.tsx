@@ -13,13 +13,13 @@ const groups: [string, [string, string][]][] = [
     ["PostgreSQL", "postgres"], ["Supabase", "supabase"], ["Socket.IO", "socketdotio"],
   ]],
   ["Mobile", [["Flutter", "flutter"], ["React Native", "react"]]],
-  ["Tools", [["Git", "git"], ["GitHub", "github"], ["Vercel", "vercel"], ["Render", "render"], ["Namecheap", "namecheap"], ["LLM Integration", "llm"]]],
+  ["Tools", [["Git", "git"], ["GitHub", "github"], ["Vercel", "vercel"], ["Render", "render"], ["Namecheap", "namecheap"]]],
 ];
 
 const normalize = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
 const known = new Set([
   ...groups.flatMap(([, items]) => items.flatMap(([name, id]) => [normalize(name), id])),
-  "reactjs", "expressjs", "html5", "css3", "node", "next",
+  "reactjs", "expressjs", "html5", "css3", "node", "next", "llm", "llmintegration",
 ]);
 
 function StackIcon({ name, id }: { name: string; id: string }) {
@@ -28,7 +28,7 @@ function StackIcon({ name, id }: { name: string; id: string }) {
   const src = colors[id]
     ? `https://cdn.simpleicons.org/${id}/${colors[id]}`
     : `https://skillicons.dev/icons?i=${id}`;
-  if (failed || id === "llm") return <li className="stack__text">{name}</li>;
+  if (failed) return <li className="stack__text">{name}</li>;
   return (
     <li className="stack__item" title={name}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -41,10 +41,11 @@ function StackIcon({ name, id }: { name: string; id: string }) {
 export default function TechStack({ skills }: { skills: Skill[] }) {
   const extra = skills.filter(skill => !known.has(normalize(skill.name)));
   return (
-    <div className="card stack">
+    <div className="stack">
       {groups.map(([title, items]) => (
         <div className="stack__group" key={title}>
           <h3>{title}</h3>
+          {title === "Tools" && <p className="stack__subtitle">LLM Integration</p>}
           <ul>
             {items.map(([name, id]) => <StackIcon key={name} name={name} id={id} />)}
           </ul>
