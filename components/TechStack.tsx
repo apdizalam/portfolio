@@ -1,23 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import type { Skill } from "@/lib/types";
 import SkillChip from "./SkillChip";
 
 const groups: [string, [string, string][]][] = [
+  ["Languages", [["TypeScript", "typescript"], ["JavaScript", "javascript"], ["Dart", "dart"], ["HTML", "html5"], ["CSS", "css"]]],
   ["Frontend", [["Next.js", "nextdotjs"], ["React", "react"], ["Tailwind CSS", "tailwindcss"], ["Vite", "vite"]]],
   ["Backend", [["Node.js", "nodedotjs"], ["Express", "express"], ["Socket.IO", "socketdotio"]]],
   ["Mobile", [["React Native", "react"], ["Flutter", "flutter"]]],
   ["Databases", [["PostgreSQL", "postgresql"], ["MongoDB", "mongodb"], ["Supabase", "supabase"]]],
-  ["AI", [["AI/LLM Integration", "llm"]]],
-  ["Languages", [["TypeScript", "typescript"], ["JavaScript", "javascript"], ["Dart", "dart"], ["HTML", "html5"], ["CSS", "css"]]],
-  ["Tools", [["Git", "git"], ["GitHub", "github"], ["Vercel", "vercel"], ["Render", "render"], ["Namecheap", "namecheap"]]],
+  ["Tools & LLM Integrations", [["Git", "git"], ["GitHub", "github"], ["Vercel", "vercel"], ["Render", "render"], ["Namecheap", "namecheap"]]],
 ];
 
 const normalize = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
 const known = new Set([
   ...groups.flatMap(([, items]) => items.flatMap(([name, id]) => [normalize(name), id])),
-  "ts", "js", "postgres", "tailwind", "reactjs", "expressjs", "html5", "css3", "node", "next", "llm", "llmintegration",
+  "ts", "js", "postgres", "tailwind", "reactjs", "expressjs", "html5", "css3", "node", "next", "llm", "llmintegration", "aillmintegration", "llmintegrations",
 ]);
 
 const colors: Record<string, string> = {
@@ -31,11 +30,7 @@ function StackIcon({ name, id }: { name: string; id: string }) {
   const [failed, setFailed] = useState(false);
   return (
     <li className="stack__item">
-      {id === "llm" ? (
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <path d="M10 3Q10 12 1 13Q10 13 10 23Q11 13 20 13Q11 12 10 3ZM19 1V9M15 5H23" />
-        </svg>
-      ) : !failed && (
+      {!failed && (
         // eslint-disable-next-line @next/next/no-img-element
         <img alt="" width={14} height={14} loading="lazy" referrerPolicy="no-referrer"
           src={`https://cdn.simpleicons.org/${id}/${colors[id] || "ffffff"}`}
@@ -51,19 +46,21 @@ export default function TechStack({ skills }: { skills: Skill[] }) {
   return (
     <div className="stack">
       {groups.map(([title, items], index) => (
-        <div className="stack__group" key={title} style={{ animationDelay: `${60 + index * 50}ms` }}>
-          <h3>{title}</h3>
-          <ul>
-            {items.map(([name, id]) => <StackIcon key={name} name={name} id={id} />)}
-          </ul>
-        </div>
+        <Fragment key={title}>
+          {index === groups.length - 1 && extra.length > 0 && (
+            <div className="stack__group">
+              <h3>Additional skills</h3>
+              <ul>{extra.map(s => <SkillChip key={s.id} name={s.name} icon={s.icon} />)}</ul>
+            </div>
+          )}
+          <div className="stack__group" style={{ animationDelay: `${60 + index * 50}ms` }}>
+            <h3>{title}</h3>
+            <ul>
+              {items.map(([name, id]) => <StackIcon key={name} name={name} id={id} />)}
+            </ul>
+          </div>
+        </Fragment>
       ))}
-      {extra.length > 0 && (
-        <div className="stack__group">
-          <h3>Additional skills</h3>
-          <ul>{extra.map(s => <SkillChip key={s.id} name={s.name} icon={s.icon} />)}</ul>
-        </div>
-      )}
     </div>
   );
 }

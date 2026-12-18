@@ -1,40 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { GithubIcon, LinkedinIcon, MailIcon, PhoneIcon } from "./Icons";
+import { GithubIcon, LinkedinIcon, MailIcon } from "./Icons";
 
 const topics = ["Collaboration", "Job opportunity", "Just saying hi"];
-
-function CopyDetail({ label, value, href, icon }: {
-  label: string; value: string; href: string; icon: React.ReactNode;
-}) {
-  const [feedback, setFeedback] = useState("");
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(value);
-      setFeedback("Copied!");
-    } catch {
-      setFeedback("Select and copy manually");
-    }
-    window.setTimeout(() => setFeedback(""), 2400);
-  }
-  return (
-    <div className="contact__detail">
-      <span className="contact__symbol">{icon}</span>
-      <div>
-        <span>{label}</span>
-        <a href={href}>{value}</a>
-      </div>
-      <button type="button" onClick={copy} aria-label={`Copy ${label}`} title={`Copy ${label}`}>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
-          <rect x="8" y="8" width="13" height="13" rx="3" />
-          <path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1" />
-        </svg>
-      </button>
-      <span className="contact__feedback" role="status">{feedback}</span>
-    </div>
-  );
-}
 
 export default function ContactForm({ linkedin, github, email: publicEmail, phone }: {
   linkedin: string; github: string; email?: string; phone?: string;
@@ -44,7 +13,6 @@ export default function ContactForm({ linkedin, github, email: publicEmail, phon
   const digits = number.replace(/\D/g, "").replace(/^00/, "");
   const international = /^(\+|00)/.test(number);
   const whatsapp = !international && digits.length === 9 ? "252" + digits : digits;
-  const dial = international || whatsapp.length > 9 ? "+" + whatsapp : digits;
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [msg, setMsg] = useState("");
   const [mailto, setMailto] = useState("");
@@ -94,12 +62,9 @@ export default function ContactForm({ linkedin, github, email: publicEmail, phon
       <div className="contact__intro">
         <h2 className="contact__title">Get in <span>touch.</span></h2>
         <p>Have a project in mind or just want to say hi?</p>
-        <div className="contact__details">
-          <CopyDetail label="Email" value={address} href={`mailto:${address}`} icon={<MailIcon />} />
-          <CopyDetail label="Phone / WhatsApp" value={number} href={`tel:${dial}`} icon={<PhoneIcon />} />
-        </div>
         <h3 className="contact__connect">Connect with me</h3>
         <div className="socials">
+          <a aria-label="Email" title="Email" href={`mailto:${address}`}><MailIcon /></a>
           {github && <a aria-label="GitHub" title="GitHub" href={github} target="_blank" rel="noopener noreferrer"><GithubIcon /></a>}
           {linkedin && <a aria-label="LinkedIn" title="LinkedIn" href={linkedin} target="_blank" rel="noopener noreferrer"><LinkedinIcon /></a>}
           <a aria-label="Instagram" title="Instagram" href="https://www.instagram.com/abdizalan_mohamed" target="_blank" rel="noopener noreferrer">
