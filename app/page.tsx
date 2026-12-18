@@ -37,6 +37,8 @@ async function Activity({ profileUrl }: { profileUrl: string }) {
 
 const raad = {
   company: "Raad Technology",
+  logo: "/raad-technology.jpg",
+  location: "Borama, Somaliland",
   roles: [
     { title: "Chief Technology Officer (CTO)", months: 3 },
     { title: "Full-Stack Developer", months: 2 },
@@ -45,7 +47,10 @@ const raad = {
 };
 
 async function Portfolio() {
-  const { profile, education, experience, skills } = await getContent();
+  const { profile, education, experience: entries, skills } = await getContent();
+  const experience = entries.filter(item =>
+    item.role?.trim().toLowerCase() !== "polling station chairman"
+  );
   // Prefer managed entries if Raad is added through the dashboard later.
   const showRaad = !experience.some(item =>
     /^raad\s+technology$/i.test(item.company?.trim() ?? "")
