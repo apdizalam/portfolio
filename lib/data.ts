@@ -6,6 +6,7 @@ import type { Contributions, Education, Experience, Profile, Project, Skill } fr
 import fallbackContent from "@/data/content.json";
 import { featuredProjects, findPublicProject, publishedProjects } from "./projects";
 import fallbackContributions from "@/data/github-contributions.json";
+import { withLevels } from "./contributions";
 
 export type SiteContent = {
   profile: Profile;
@@ -122,7 +123,7 @@ export async function getContributions(user: string): Promise<Contributions> {
         method: "POST",
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
         body: JSON.stringify({
-          query: `query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount contributionLevel}}}}}}`,
+          query: `query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}`,
           variables: { u: user },
         }),
         next: { revalidate: 60 * 60 * 6 },
@@ -130,17 +131,14 @@ export async function getContributions(user: string): Promise<Contributions> {
       const json = await res.json();
       const cal = json?.data?.user?.contributionsCollection?.contributionCalendar;
       if (cal) {
-        const L: Record<string, number> = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
-        return {
+        return withLevels({
           total: cal.totalContributions,
-          weeks: cal.weeks.map((w: any) =>
-            w.contributionDays.map((d: any) => [d.date, d.contributionCount, L[d.contributionLevel] ?? 0])
-          ),
-        };
+          weeks: cal.weeks.map((w: any) => w.contributionDays.map((d: any) => [d.date, d.contributionCount, 0])),
+        });
       }
     } catch (e) {
       console.error("GitHub contributions fetch failed", e);
     }
   }
-  return fallbackContributions as Contributions;
+  return withLevels(fallbackContributions as Contributions);
 }
