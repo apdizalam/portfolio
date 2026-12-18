@@ -1,13 +1,16 @@
 "use client";
+import Image from "next/image";
 import { useState } from "react";
 import type { Profile } from "@/lib/types";
 import { initials, safeUrl, isHttps } from "@/lib/utils";
 import { GithubIcon, LinkedinIcon, MailIcon } from "./Icons";
 
 export default function Hero({ profile }: { profile: Profile }) {
-  const [photoOk, setPhotoOk] = useState(true);
+  const [failed, setFailed] = useState<"optimizer" | "source" | null>(null);
   const full = [profile.name, profile.name_accent].filter(Boolean).join(" ");
   const photo = safeUrl(profile.photo_url);
+
+  const optimize = /^\/(?!\/)|^https:\/\/(?:[\w-]+\.supabase\.co|raw\.githubusercontent\.com)\//i.test(photo);
 
   return (
     <div className="hero">
@@ -21,9 +24,12 @@ export default function Hero({ profile }: { profile: Profile }) {
           </p>
         )}
         <div className="hero__photo">
-          {photo && photoOk && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={photo} alt={`Portrait of ${full}`} onError={() => setPhotoOk(false)} />
+          {photo && failed !== "source" && (
+            <Image
+              src={photo} alt={`Portrait of ${full}`} width={104} height={104}
+              priority fetchPriority="high" unoptimized={!optimize || failed === "optimizer"}
+              onError={() => setFailed(optimize && !failed ? "optimizer" : "source")}
+            />
           )}
           <span className="hero__initials" aria-hidden="true">{profile.initials || initials(full)}</span>
         </div>

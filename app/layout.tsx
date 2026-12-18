@@ -51,11 +51,31 @@ export const viewport: Viewport = {
 // Apply the saved theme before paint (no flash)
 const themeScript = `try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}`;
 
+// Listen before the image is parsed, so even a cached portrait can reveal
+// server-rendered content without waiting for React to hydrate.
+const portraitScript = `(function(){
+  if(location.pathname !== '/' || (location.hash && location.hash !== '#home')) return;
+  var root = document.documentElement;
+  root.setAttribute('data-portrait-pending','');
+  function finish(){
+    root.removeAttribute('data-portrait-pending');
+    document.removeEventListener('load',ready,true);
+    document.removeEventListener('error',ready,true);
+    clearTimeout(timer);
+  }
+  function ready(e){
+    if(e.target instanceof HTMLImageElement && e.target.matches('#home .hero__photo img')) finish();
+  }
+  var timer = setTimeout(finish,3000);
+  document.addEventListener('load',ready,true);
+  document.addEventListener('error',ready,true);
+})();`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${caveat.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeScript + portraitScript }} />
       </head>
       <body>
         <a href="#main" className="skip-link">Skip to content</a>

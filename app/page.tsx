@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import PortfolioSkeleton, { ActivitySkeleton } from "@/components/PortfolioSkeleton";
 import { getContent, getContributions, getFeaturedProjects, getPublishedProjects } from "@/lib/data";
 import Link from "next/link";
 import { GITHUB_USER, isHttps } from "@/lib/utils";
@@ -20,16 +22,30 @@ export async function generateMetadata() {
   return { title: `${full} — Portfolio`, description: profile.title };
 }
 
-export default async function Home() {
+export default function Home() {
+  return (
+    <Suspense fallback={<PortfolioSkeleton />}>
+      <Portfolio />
+    </Suspense>
+  );
+}
+
+async function Activity({ profileUrl }: { profileUrl: string }) {
+  const data = await getContributions(GITHUB_USER);
+  return <GitHubActivity data={data} profileUrl={profileUrl} />;
+}
+
+async function Portfolio() {
   const { profile, education, experience, skills } = await getContent();
   const projects = await getFeaturedProjects();
   const allCount = (await getPublishedProjects()).length;
-  const contributions = await getContributions(GITHUB_USER);
+
 
   return (
     <>
-      <main id="main">
-        <Reveal id="home"><Hero profile={profile} /></Reveal>
+      {profile.photo_url && <PortfolioSkeleton initial />}
+      <main id="main" className="portfolio-content">
+        <section id="home"><Hero profile={profile} /></section>
 
         {profile.about && (
           <Reveal id="about" className="section">
@@ -39,7 +55,9 @@ export default async function Home() {
         )}
 
         <Reveal className="section" aria-label="GitHub activity">
-          <GitHubActivity data={contributions} profileUrl={isHttps(profile.github) ? profile.github : `https://github.com/${GITHUB_USER}`} />
+          <Suspense fallback={<ActivitySkeleton />}>
+            <Activity profileUrl={isHttps(profile.github) ? profile.github : `https://github.com/${GITHUB_USER}`} />
+          </Suspense>
         </Reveal>
 
         {education.length > 0 && (
