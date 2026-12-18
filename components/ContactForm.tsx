@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { GithubIcon, LinkedinIcon, MailIcon } from "./Icons";
+import { LinkedinIcon, MailIcon } from "./Icons";
 
 const topics = ["Collaboration", "Job opportunity", "Just saying hi"];
 
-export default function ContactForm({ linkedin, github, email: publicEmail, phone }: {
-  linkedin: string; github: string; email?: string; phone?: string;
+export default function ContactForm({ linkedin, email: publicEmail, phone }: {
+  linkedin: string; email?: string; phone?: string;
 }) {
   const address = publicEmail?.trim() || "abdisalammoh8@gmail.com";
   const number = phone?.trim() || "+252 63 317 3144";
@@ -65,7 +65,6 @@ export default function ContactForm({ linkedin, github, email: publicEmail, phon
         <h3 className="contact__connect">Connect with me</h3>
         <div className="socials">
           <a aria-label="Email" title="Email" href={`mailto:${address}`}><MailIcon /></a>
-          {github && <a aria-label="GitHub" title="GitHub" href={github} target="_blank" rel="noopener noreferrer"><GithubIcon /></a>}
           {linkedin && <a aria-label="LinkedIn" title="LinkedIn" href={linkedin} target="_blank" rel="noopener noreferrer"><LinkedinIcon /></a>}
           <a aria-label="Instagram" title="Instagram" href="https://www.instagram.com/abdizalan_mohamed" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
