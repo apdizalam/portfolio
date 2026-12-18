@@ -35,8 +35,21 @@ async function Activity({ profileUrl }: { profileUrl: string }) {
   return <GitHubActivity data={data} profileUrl={profileUrl} />;
 }
 
+const raad = {
+  company: "Raad Technology",
+  roles: [
+    { title: "Chief Technology Officer (CTO)", months: 3 },
+    { title: "Full-Stack Developer", months: 2 },
+    { title: "Intern", months: 1 },
+  ],
+};
+
 async function Portfolio() {
   const { profile, education, experience, skills } = await getContent();
+  // Prefer managed entries if Raad is added through the dashboard later.
+  const showRaad = !experience.some(item =>
+    /^raad\s+technology$/i.test(item.company?.trim() ?? "")
+  );
   const projects = await getFeaturedProjects();
   const allCount = (await getPublishedProjects()).length;
 
@@ -67,10 +80,10 @@ async function Portfolio() {
           </Reveal>
         )}
 
-        {experience.length > 0 && (
+        {(showRaad || experience.length > 0) && (
           <Reveal id="experience" className="section">
             <h2 className="section__title">Experience</h2>
-            <ExperienceTimeline education={[]} experience={experience} />
+            <ExperienceTimeline education={[]} experience={experience} group={showRaad ? raad : undefined} />
           </Reveal>
         )}
 

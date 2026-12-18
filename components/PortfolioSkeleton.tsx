@@ -32,7 +32,7 @@ export default function PortfolioSkeleton({ initial = false }: { initial?: boole
       <div><i className="sk-heading" /><Lines /></div>
       <ActivitySkeleton />
       <Timeline count={2} />
-      <Timeline count={3} />
+      <Timeline count={4} />
       <div>
         <i className="sk-heading" />
         {[5,4,3,2,3,5].map((count, i) => (

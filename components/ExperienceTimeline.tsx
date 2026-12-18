@@ -52,9 +52,31 @@ function Description({ text }: { text: string }) {
 }
 
 // Education first, then Experience (order decided in lib/timeline.ts).
-export default function ExperienceTimeline({ experience, education }: { experience: Experience[]; education: Education[] }) {
+export default function ExperienceTimeline({ experience, education, group }: {
+  experience: Experience[];
+  education: Education[];
+  group?: { company: string; roles: { title: string; months: number }[] };
+}) {
   return (
     <ol className="timeline xp">
+      {group && (
+        <li className="timeline__item" data-kind="experience">
+          <OrgLogo src="" name={group.company} kind="experience" />
+          <div className="timeline__body">
+            <h3>{group.company}</h3>
+            <p className="meta">{group.roles.reduce((sum, role) => sum + role.months, 0)} months</p>
+            <ul style={{ listStyle: "none", padding: 0, margin: "8px 0 0" }}>
+              {group.roles.map(({ title, months }) => (
+                <li key={title}>
+                  <p className="xp__company">
+                    {title} <span style={{ color: "var(--muted)" }}> · {months} {months === 1 ? "month" : "months"}</span>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      )}
       {buildTimeline(education, experience).map((item) =>
         item.kind === "education" ? (
           <li key={item.key} className="timeline__item" data-kind="education">
