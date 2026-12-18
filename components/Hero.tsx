@@ -32,7 +32,7 @@ export default function Hero({ profile }: { profile: Profile }) {
         <h1 className="hero__name">
           {profile.name} {profile.name_accent && <span className="accent">{profile.name_accent}</span>}
         </h1>
-        {profile.title && <p className="hero__title">{profile.title}</p>}
+        {profile.title && <p className="hero__title">{profile.title.replace(/^full[ -]?stack developer$/i, "Fullstack Developer")}</p>}
         {profile.location && (
           <p className="hero__location">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z" /><circle cx="12" cy="9" r="2.5" /></svg>

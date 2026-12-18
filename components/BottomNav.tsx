@@ -7,7 +7,7 @@ const ITEMS = [
   { id: "home", label: "Home", Icon: HomeIcon },
   { id: "about", label: "About", Icon: UserIcon },
   { id: "projects", label: "Projects", Icon: GridIcon },
-  { id: "skills", label: "Tech Stack", Icon: AtomIcon },
+  { id: "skills", label: "Technologies I Master", Icon: AtomIcon },
   { id: "contact", label: "Contact", Icon: MailIcon },
 ];
 
@@ -67,7 +67,7 @@ export default function BottomNav({ items = ITEMS.map((i) => i.id) }: { items?: 
           aria-current={active === id ? "true" : undefined}
         >
           <Icon />
-          <span>{label}</span>
+          <span>{id === "skills" ? <><span className="stack-short">Tech</span><span className="stack-long">{label}</span></> : label}</span>
         </a>
       ))}
       <ThemeToggle />

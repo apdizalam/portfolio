@@ -57,7 +57,7 @@ export default async function Home() {
         )}
 
         <Reveal id="skills" className="section">
-          <h2 className="section__title">Tech Stack</h2>
+          <h2 className="section__title">Technologies I Master</h2>
           <TechStack skills={skills} />
         </Reveal>
 
