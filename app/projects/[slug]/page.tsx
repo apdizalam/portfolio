@@ -11,6 +11,7 @@ import BottomNav from "@/components/BottomNav";
 import RichText from "@/components/RichText";
 import { BackIcon, GithubIcon, PhoneIcon } from "@/components/Icons";
 import ViewCounter from "@/components/ViewCounter";
+import { galleryNote, parseGallery } from "@/lib/projects";
 
 export const revalidate = 60;
 
@@ -37,7 +38,16 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const live = safeUrl(project.live);
   const showcase = safeUrl(project.showcase_url);
   const features = parseFeatures(project.features || "");
-  const detailed = Boolean(showcase || project.problem || project.solution || features.length);
+  const gudbiGallery = `> Design concepts illustrating the intended experience; messaging and AI are planned.
+ /assets/projects/gudbi/gudbi-launch-screen.webp | Launch screen | GUDBI's navy and orange brand identity.
+ /assets/projects/gudbi/gudbi-onboarding-somali.webp | Somali onboarding | Three steps introduce the delivery and tracking experience.
+ /assets/projects/gudbi/gudbi-onboarding-to-home.webp | Customer home | Active deliveries and quick access to tracking.
+ /assets/projects/gudbi/gudbi-home-live-tracking.webp | Live tracking | Road routes, driver location, remaining distance and estimated arrival.
+ /assets/projects/gudbi/gudbi-customer-driver-journey.webp | Customer and driver journey | The intended workflow, including company-issued driver accounts and planned chat.`;
+  const gallery = project.slug === "gudbi" ? gudbiGallery : project.gallery;
+  const screens = parseGallery(gallery).filter((s) => safeUrl(s.src));
+  const screensNote = galleryNote(gallery);
+  const detailed = Boolean(showcase || screens.length || project.problem || project.solution || features.length);
   const steps = (project.app_note || "Open this link on your phone and tap Install.").split("\n").map((s) => s.trim()).filter(Boolean);
 
   return (
@@ -48,8 +58,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
         <section className="pd-hero">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          {cover && !showcase && <img className="pd-cover" src={cover} alt={`${project.title} screenshot`} />}
-          {showcase && project.categories.length > 0 && <p className="pd-eyebrow">{project.categories.join(" · ")}</p>}
+          {cover && !showcase && !screens.length && <img className="pd-cover" src={cover} alt={`${project.title} screenshot`} />}
+          {(showcase || screens.length > 0) && project.categories.length > 0 && <p className="pd-eyebrow">{project.categories.join(" · ")}</p>}
           <h1 className="pd-title">{project.title}</h1>
           {project.subtitle && <p className="pd-subtitle">{project.subtitle}</p>}
           {project.summary && <p className="pd-summary">{project.summary}</p>}
@@ -77,6 +87,29 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         {showcase && (
           <section className="section" aria-label={`${project.title} app screens`}>
             <ShowcaseImage src={showcase} alt={`${project.title} app screens`} />
+          </section>
+        )}
+
+        {screens.length > 0 && (
+          <section className="section" aria-labelledby="screens-title">
+            <h2 className="section__title" id="screens-title">App screens</h2>
+            {screensNote && <p className="screens__note">{screensNote}</p>}
+            <ol className="screens">
+              {screens.map((s, i) => (
+                <AnimatedCard as="li" key={s.src} className="card screen" index={i}>
+                  <ShowcaseImage src={safeUrl(s.src)} alt={s.title ? `${project.title}: ${s.title}` : `${project.title} screen ${i + 1}`} size={null} loading={i === 0 ? "eager" : "lazy"} />
+                  {(s.title || s.text) && (
+                    <div className="screen__body">
+                      <span className="feature__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                      <div>
+                        {s.title && <h3>{s.title}</h3>}
+                        {s.text && <p>{s.text}</p>}
+                      </div>
+                    </div>
+                  )}
+                </AnimatedCard>
+              ))}
+            </ol>
           </section>
         )}
 
@@ -193,7 +226,8 @@ function techIcon(name: string) {
   const map: Record<string, string> = {
     "react native": "react", react: "react", expo: "expo", typescript: "typescript", javascript: "javascript",
     "node.js": "nodejs", mongodb: "mongodb", vite: "vitejs", "next.js": "nextjs",
-    postgresql: "postgresql", supabase: "supabase", axios: "axios", "react router": "reactrouter", tailwind: "tailwindcss", git: "git", github: "github",
+    postgresql: "postgresql", supabase: "supabase", flutter: "flutter", dart: "dart", express: "express",
+    "socket.io": "socketio", "tailwind css": "tailwindcss", "github actions": "githubactions", axios: "axios", "react router": "reactrouter", tailwind: "tailwindcss", git: "git", github: "github",
   };
   return map[name.toLowerCase()] || "";
 }

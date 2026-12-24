@@ -71,3 +71,37 @@ export function filterByGroup<T extends Project>(projects: T[], group: "all" | P
 export function parseGroup(value: string | null | undefined): "all" | ProjectGroup {
   return value === "applications" || value === "websites" ? value : "all";
 }
+
+// ---------------------------------------------------------------- gallery
+// Captioned screens for a project page, one per line: "image URL | Title | Short description".
+// Images are shown whole (never cropped); the title and description sit below each one.
+
+export type GalleryItem = { src: string; title: string; text: string };
+
+/** Relative paths ("assets/x.webp") become site paths ("/assets/x.webp"); only https:// or / are kept. */
+const galleryUrl = (u: string) => {
+  const v = u.trim();
+  if (/^https:\/\//i.test(v)) return v;
+  if (/^[a-z][a-z0-9+.-]*:|^\/\//i.test(v)) return "";
+  return v ? "/" + v.replace(/^\/+/, "") : "";
+};
+
+/** A line starting with ">" is a short note shown above the screens (e.g. "Design concepts with demo data"). */
+export function galleryNote(text: string | null | undefined): string {
+  return (text || "")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line.startsWith(">"))
+    .map((line) => line.slice(1).trim())
+    .join(" ");
+}
+
+export function parseGallery(text: string | null | undefined): GalleryItem[] {
+  return (text || "")
+    .split("\n")
+    .filter((line) => !line.trim().startsWith(">"))
+    .map((line) => line.split("|").map((part) => part.trim()))
+    .filter((parts) => parts[0])
+    .map(([src, title = "", ...rest]) => ({ src: galleryUrl(src), title, text: rest.join(" | ").trim() }))
+    .filter((item) => item.src);
+}

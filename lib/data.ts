@@ -56,6 +56,7 @@ function fromJson(): SiteContent {
       solution: p.solution || "",
       features: p.features || "",
       showcase_url: img(p.showcase || ""),
+      gallery: p.gallery || "",
       featured: p.featured !== false,
       published: p.published !== false,
     })),

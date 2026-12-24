@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Project } from "@/lib/types";
 import {
   featuredProjects, filterByGroup, findPublicProject, isFeatured, isPublished,
-  parseGroup, projectGroups, publishedProjects,
+  galleryNote, parseGallery, parseGroup, projectGroups, publishedProjects,
 } from "@/lib/projects";
 
 const make = (over: Partial<Project>): Project => ({
@@ -118,5 +118,30 @@ describe("Category groups", () => {
     const p = make({ categories: ["Website", "Marketplace"] });
     projectGroups(p);
     expect(p.categories).toEqual(["Website", "Marketplace"]);
+  });
+});
+
+describe("App screens gallery", () => {
+  it("parses one captioned screen per line and makes relative paths site paths", () => {
+    const text = [
+      "> Design concepts with demo data.",
+      "assets/projects/gudbi/a.webp | Launch screen | The brand identity.",
+      "/assets/b.webp | Home",
+      "https://example.com/c.webp | Map | Route | ETA",
+      "",
+    ].join("\n");
+    expect(parseGallery(text)).toEqual([
+      { src: "/assets/projects/gudbi/a.webp", title: "Launch screen", text: "The brand identity." },
+      { src: "/assets/b.webp", title: "Home", text: "" },
+      { src: "https://example.com/c.webp", title: "Map", text: "Route | ETA" },
+    ]);
+    expect(galleryNote(text)).toBe("Design concepts with demo data.");
+  });
+
+  it("drops unsafe or empty image addresses and handles a missing value", () => {
+    const text = "javascript:alert(1) | Bad\n//evil.example/x.png | Bad\nhttp://plain.example/x.png | Bad\n | No image";
+    expect(parseGallery(text)).toEqual([]);
+    expect(parseGallery(undefined)).toEqual([]);
+    expect(galleryNote(null)).toBe("");
   });
 });

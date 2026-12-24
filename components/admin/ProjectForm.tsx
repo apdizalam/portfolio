@@ -15,12 +15,12 @@ type Draft = {
   title: string; slug: string; summary: string; repo: string; live: string; image_url: string;
   tags: string; categories: string; date: string; app_link: string; app_note: string;
   featured: boolean; published: boolean;
-  subtitle: string; problem: string; solution: string; features: string; showcase_url: string;
+  subtitle: string; problem: string; solution: string; features: string; showcase_url: string; gallery: string;
 };
 const EMPTY: Draft = {
   title: "", slug: "", summary: "", repo: "", live: "", image_url: "", tags: "", categories: "",
   date: "", app_link: "", app_note: "", featured: true, published: true,
-  subtitle: "", problem: "", solution: "", features: "", showcase_url: "",
+  subtitle: "", problem: "", solution: "", features: "", showcase_url: "", gallery: "",
 };
 
 export default function ProjectForm({ id }: { id?: number }) {
@@ -47,7 +47,7 @@ export default function ProjectForm({ id }: { id?: number }) {
         title: p.title, slug: p.slug, summary: p.summary, repo: p.repo, live: p.live, image_url: p.image_url,
         tags: (p.tags || []).join(", "), categories: (p.categories || []).join(", "), date: p.date,
         app_link: p.app_link, app_note: p.app_note, featured: p.featured !== false, published: p.published !== false,
-        subtitle: p.subtitle || "", problem: p.problem || "", solution: p.solution || "", features: p.features || "", showcase_url: p.showcase_url || "",
+        subtitle: p.subtitle || "", problem: p.problem || "", solution: p.solution || "", features: p.features || "", showcase_url: p.showcase_url || "", gallery: p.gallery || "",
       });
       setPreview(safeUrl(p.image_url));
       setShowcasePreview(safeUrl(p.showcase_url));
@@ -133,6 +133,8 @@ export default function ProjectForm({ id }: { id?: number }) {
         app_link: d.app_link.trim(), app_note: d.app_link.trim() ? d.app_note.trim() : "",
         featured: d.featured, published: d.published, updated_at: new Date().toISOString(),
         subtitle: d.subtitle.trim(), problem: d.problem.trim(), solution: d.solution.trim(), features: d.features.trim(), showcase_url,
+        // "gallery" needs migration 012; only send it once the column exists or a value is entered
+        ...(d.gallery.trim() || (original && "gallery" in original) ? { gallery: d.gallery.trim() } : {}),
       };
       st.info("Saving…");
       if (id) {
@@ -255,6 +257,7 @@ export default function ProjectForm({ id }: { id?: number }) {
           <div className="d-field"><label htmlFor="pf-problem">The problem</label><textarea id="pf-problem" rows={6} maxLength={2000} value={d.problem} onChange={set("problem")} /><span className="d-hint">Empty line = new paragraph</span></div>
           <div className="d-field"><label htmlFor="pf-solution">The solution</label><textarea id="pf-solution" rows={6} maxLength={2000} value={d.solution} onChange={set("solution")} /><span className="d-hint">Empty line = new paragraph</span></div>
           <div className="d-field d-full"><label htmlFor="pf-features">Key features</label><textarea id="pf-features" rows={7} maxLength={3000} placeholder={"AI Skill Assessment: Adaptive quizzes check claimed skills…\nJob Intelligence: Explains every job match…"} value={d.features} onChange={set("features")} /><span className="d-hint">One feature per line, written as “Title: description”</span></div>
+          <div className="d-field d-full"><label htmlFor="pf-gallery">App screens</label><textarea id="pf-gallery" rows={6} maxLength={4000} placeholder={"> Design concepts with demo data\n/assets/projects/app-home.webp | Home screen | Active deliveries at a glance."} value={d.gallery} onChange={set("gallery")} /><span className="d-hint">One image per line, written as “image URL | Title | Short description”. A line starting with “&gt;” is a note shown above the screens.</span></div>
         </div>
       </section>
 
