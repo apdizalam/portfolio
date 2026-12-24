@@ -58,6 +58,39 @@
   ],
   "projects": [
     {
+      "slug": "gudbi",
+      "title": "GUDBI",
+      "subtitle": "Delivery management and live GPS tracking for businesses",
+      "summary": "GUDBI is a multi-company delivery management and real-time tracking platform built for Borama, Somaliland. Companies create and assign deliveries, drivers deliver with live GPS and road-based arrival times, and customers follow every parcel on the map from pickup to drop-off.",
+      "repo": "gudbi-logistics-platform",
+      "live": "",
+      "image": "assets/projects/gudbi/gudbi-customer-driver-journey.webp",
+      "tags": [
+        "Flutter",
+        "Dart",
+        "Next.js",
+        "TypeScript",
+        "Node.js",
+        "Express",
+        "Socket.IO",
+        "PostgreSQL",
+        "PostGIS",
+        "pgRouting",
+        "OpenStreetMap",
+        "GitHub Actions"
+      ],
+      "categories": [
+        "Full-stack",
+        "Mobile App",
+        "Web App"
+      ],
+      "date": "Dec 2026",
+      "problem": "Shops and delivery companies in Borama already receive orders, but the delivery itself is mostly coordinated by phone calls and messages. No one shares a single view of a delivery: customers cannot see where their parcel is, companies cannot see their drivers without calling them, and assignments are rarely recorded.\n\nAddresses are often described by landmarks instead of street names, which slows down the last mile, and without structured records it is hard to answer simple questions about completed, failed or late deliveries.",
+      "solution": "GUDBI connects companies, drivers and customers through one secure, multi-tenant platform. Companies create and assign deliveries in a web dashboard, drivers accept them in the mobile app and update each status with one tap, and customers follow the parcel live, with the driver's position, the road route ahead and an estimated arrival time.\n\nA Node.js backend enforces every role and company boundary, PostgreSQL with PostGIS stores the data, Socket.IO streams live positions and pgRouting calculates routes on Borama's OpenStreetMap roads. The core platform is built and tested in CI; delivery PIN confirmation, in-app messaging and two AI assistants for addresses and delivery creation are in development.",
+      "features": "Live GPS Tracking: Drivers share their position every 5 seconds during an active delivery, shown live on an OpenStreetMap map with the driver's heading.\nRoad-Based Arrival Times: pgRouting calculates the real road route, remaining distance and arrival time, and recalculates when the driver leaves the planned road.\nDriver App: Company-issued driver accounts with online status, assignments, one-tap status updates and location sharing that stops when the delivery ends.\nCompany Dashboard: Create and assign deliveries, manage drivers and staff, watch the fleet on a live map and export delivery reports.\nMulti-Company Security: Every request is limited to one company, in the API and by PostgreSQL row-level security, with an append-only audit log.\nSomali and English: The whole mobile app is available in both languages and can be switched at any time.",
+      "gallery": "> Design concepts with demo data, showing the intended look of the GUDBI mobile app.\nassets/projects/gudbi/gudbi-launch-screen.webp | Launch screen | The navy and orange brand identity, with a route line from pickup to a destination pin.\nassets/projects/gudbi/gudbi-onboarding-somali.webp | Onboarding in Somali | Three short pages explain how to send a parcel, follow its journey and confirm it arrived.\nassets/projects/gudbi/gudbi-onboarding-to-home.webp | From onboarding to home | The first run ends on the customer home, with active deliveries and their current status.\nassets/projects/gudbi/gudbi-home-live-tracking.webp | Home and live tracking | The driver's motorbike follows the road route, with the time left, the distance and the estimated arrival.\nassets/projects/gudbi/gudbi-customer-driver-journey.webp | Customer and driver journey | Every main screen of both flows on one board, from sign-in to a completed delivery."
+    },
+    {
       "slug": "kobaniq",
       "title": "KOBANIQ",
       "subtitle": "AI career intelligence for job seekers",

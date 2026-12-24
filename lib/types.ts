@@ -72,6 +72,7 @@ export type Project = {
   solution?: string;
   features?: string;      // one per line: "Title: description"
   showcase_url?: string;  // full image shown uncropped on the project page
+  gallery?: string;       // one per line: "image URL | Title | Short description"
 };
 
 export type Message = {

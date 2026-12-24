@@ -280,6 +280,7 @@ alter table public.projects add column if not exists problem      text not null 
 alter table public.projects add column if not exists solution     text not null default '';
 alter table public.projects add column if not exists features     text not null default '';  -- one per line: "Title: description"
 alter table public.projects add column if not exists showcase_url text not null default '';  -- full image shown uncropped on the project page
+alter table public.projects add column if not exists gallery      text not null default '';  -- one per line: "image URL | Title | Short description"
 
 -- KOBANIQ — added once, as the first featured project.
 do $$
