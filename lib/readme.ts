@@ -13,7 +13,7 @@ export type ProjectReadme = {
 // Sections we show. Everything else (setup, API, architecture, structure…) is left on GitHub.
 const OVERVIEW_RE = /^(overview|about|introduction|intro|how it works|what it does|summary|description)\b/i;
 const FEATURES_RE = /^(key )?features?\b|highlights/i;
-const SCREENSHOTS_RE = /screenshots?|gallery|preview|demo|ui\b|pages/i;
+const SCREENSHOTS_RE = /screenshots?|showcase|gallery|preview|demo|ui\b|pages/i;
 // Images that are not screenshots
 const NOT_SCREENSHOT_RE = /shields\.io|badge|skillicons|readme-typing|komarev|github-readme-stats|\/logo|logo\.|-logo|icon|avatar|favicon/i;
 
