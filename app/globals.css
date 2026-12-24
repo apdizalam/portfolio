@@ -1555,3 +1555,19 @@ html, body { font-family: var(--font); }
   }
 }
 @keyframes sk-shimmer { from { background-position: 160% 0; } to { background-position: -60% 0; } }
+
+/* GUDBI: preserve the entire portrait cover and concept boards. */
+.pcard__img[src*="01-splash-screen-concept"], .pd-cover[src*="01-splash-screen-concept"] {
+  object-fit: contain;
+  object-position: center;
+  background: #06143d;
+}
+.pcard:has(.pcard__img[src*="01-splash-screen-concept"]):hover .pcard__img { transform: none; }
+.gudbi-showcase .gallery { display: grid; grid-template-columns: minmax(0, 1fr); }
+.gudbi-showcase .gallery__item { aspect-ratio: auto; width: 100%; }
+.gudbi-showcase .gallery__item img { display: block; height: auto; max-height: 680px; object-fit: contain; object-position: center; background: #06143d; }
+.gudbi-showcase .gallery__item:hover img { transform: none; }
+.gudbi-showcase .gallery__caption { position: static; display: block; white-space: normal; padding: 14px 16px; color: var(--text); background: var(--surface-2); font-size: 14px; line-height: 1.6; }
+.gudbi-showcase .gallery-group__title { font-size: 16px; color: var(--text); }
+.gudbi-showcase .gallery-group + .gallery-group { margin-top: 28px; }
+.gudbi-showcase .showcase-note { color: var(--muted); margin-bottom: 18px; }
