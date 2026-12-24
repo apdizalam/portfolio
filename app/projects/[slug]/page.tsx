@@ -37,6 +37,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const cover = safeUrl(project.image_url);
   const live = safeUrl(project.live);
   const showcase = safeUrl(project.showcase_url);
+  const videoShowcase = project.slug === "gudbi" && /^https:\/\//i.test(showcase) && /\.mp4(?:\?|$)/i.test(showcase) ? showcase : null;
   const features = parseFeatures(project.features || "");
   const gudbiGallery = `> Design concepts illustrating the intended experience; messaging and AI are planned.
  /assets/projects/gudbi/gudbi-launch-screen.webp | Launch screen | GUDBI's navy and orange brand identity.
@@ -84,7 +85,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </div>
         </section>
 
-        {showcase && (
+        {showcase && !videoShowcase && (
           <section className="section" aria-label={`${project.title} app screens`}>
             <ShowcaseImage src={showcase} alt={`${project.title} app screens`} />
           </section>
@@ -202,6 +203,16 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             Want the technical details (setup, architecture, API)?{" "}
             <a href={`https://github.com/${repo}#readme`} target="_blank" rel="noopener">Read the full README on GitHub →</a>
           </p>
+        )}
+        {videoShowcase && (
+          <section className="section" aria-labelledby="gudbi-video-title">
+            <h2 className="section__title" id="gudbi-video-title">GUDBI in Action</h2>
+            <p className="screens__note">Watch the 90-second product concept showcasing delivery workflows, real-time tracking and AI-assisted logistics.</p>
+            <video controls playsInline preload="metadata" aria-label="GUDBI product walkthrough" style={{ width: "100%", maxHeight: "70vh", borderRadius: "16px", background: "#06143d" }}>
+              <source src={videoShowcase} type="video/mp4" />
+              Your browser does not support video playback.
+            </video>
+          </section>
         )}
       </main>
       <BottomNav />
