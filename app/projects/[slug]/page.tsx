@@ -38,8 +38,15 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const live = safeUrl(project.live);
   const showcase = safeUrl(project.showcase_url);
   const features = parseFeatures(project.features || "");
-  const screens = parseGallery(project.gallery).filter((s) => safeUrl(s.src));
-  const screensNote = galleryNote(project.gallery);
+  const gudbiGallery = `> Design concepts illustrating the intended experience; messaging and AI are planned.
+ /assets/projects/gudbi/gudbi-launch-screen.webp | Launch screen | GUDBI's navy and orange brand identity.
+ /assets/projects/gudbi/gudbi-onboarding-somali.webp | Somali onboarding | Three steps introduce the delivery and tracking experience.
+ /assets/projects/gudbi/gudbi-onboarding-to-home.webp | Customer home | Active deliveries and quick access to tracking.
+ /assets/projects/gudbi/gudbi-home-live-tracking.webp | Live tracking | Road routes, driver location, remaining distance and estimated arrival.
+ /assets/projects/gudbi/gudbi-customer-driver-journey.webp | Customer and driver journey | The intended workflow, including company-issued driver accounts and planned chat.`;
+  const gallery = project.slug === "gudbi" ? gudbiGallery : project.gallery;
+  const screens = parseGallery(gallery).filter((s) => safeUrl(s.src));
+  const screensNote = galleryNote(gallery);
   const detailed = Boolean(showcase || screens.length || project.problem || project.solution || features.length);
   const steps = (project.app_note || "Open this link on your phone and tap Install.").split("\n").map((s) => s.trim()).filter(Boolean);
 
