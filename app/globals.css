@@ -1574,3 +1574,13 @@ html, body { font-family: var(--font); }
   }
 }
 @keyframes sk-shimmer { from { background-position: 160% 0; } to { background-position: -60% 0; } }
+
+/* GUDBI cover: keep the complete phone visible, including the wordmark. */
+.pcard__img[src*="gudbi"], .pd-cover[src*="gudbi"] {
+  object-fit: contain;
+  object-position: center;
+  background: #06143d;
+  animation: none;
+  transform: none;
+}
+.pcard:hover .pcard__img[src*="gudbi"] { transform: none; }
