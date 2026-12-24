@@ -6,17 +6,18 @@ import SkillChip from "./SkillChip";
 
 const groups: [string, [string, string][]][] = [
   ["Languages", [["TypeScript", "typescript"], ["JavaScript", "javascript"], ["Dart", "dart"], ["HTML", "html5"], ["CSS", "css"]]],
-  ["Frontend", [["Next.js", "nextdotjs"], ["React", "react"], ["Tailwind CSS", "tailwindcss"], ["Vite", "vite"]]],
+  ["Frontend", [["Next.js", "nextdotjs"], ["React", "react"], ["Tailwind CSS", "tailwindcss"]]],
   ["Backend", [["Node.js", "nodedotjs"], ["Express", "express"], ["Socket.IO", "socketdotio"]]],
   ["Mobile", [["React Native", "react"], ["Flutter", "flutter"]]],
   ["Databases", [["PostgreSQL", "postgresql"], ["MongoDB", "mongodb"], ["Supabase", "supabase"]]],
-  ["Tools & LLM Integrations", [["Git", "git"], ["GitHub", "github"], ["Vercel", "vercel"], ["Render", "render"], ["Namecheap", "namecheap"]]],
+  ["AI & LLM Integration", [["Google Gemini", "googlegemini"]]],
+  ["Tools & Deployment", [["Git", "git"], ["GitHub", "github"], ["Vercel", "vercel"], ["Render", "render"]]],
 ];
 
 const normalize = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
 const known = new Set([
   ...groups.flatMap(([, items]) => items.flatMap(([name, id]) => [normalize(name), id])),
-  "ts", "js", "postgres", "tailwind", "reactjs", "expressjs", "html5", "css3", "node", "next", "llm", "llmintegration", "aillmintegration", "llmintegrations",
+  "vite", "namecheap", "gemini", "geminiai", "googlegemini", "ts", "js", "postgres", "tailwind", "reactjs", "expressjs", "html5", "css3", "node", "next", "llm", "llmintegration", "aillmintegration", "llmintegrations",
 ]);
 
 const colors: Record<string, string> = {
