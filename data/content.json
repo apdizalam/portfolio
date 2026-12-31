@@ -58,6 +58,38 @@
   ],
   "projects": [
     {
+      "slug": "xalli-ai",
+      "title": "XALLI AI",
+      "subtitle": "A 24/7 AI assistant for businesses and organizations",
+      "summary": "I built XALLI AI so customers can ask questions in Somali or English and get answers from the organization’s own records. It checks availability, prepares orders for approval and brings in a staff member when a conversation needs a person.",
+      "repo": "apdizalam/portfolio/tree/main/docs/xalli-ai",
+      "live": "https://xalli-ai.vercel.app/",
+      "image": "assets/projects/xalli-ai/cover.webp",
+      "showcase": "assets/projects/xalli-ai/demo.mp4",
+      "tags": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Supabase",
+        "PostgreSQL",
+        "pgvector",
+        "Google Gemini",
+        "OpenRouter",
+        "Vercel"
+      ],
+      "categories": [
+        "Full-stack",
+        "AI",
+        "Web App"
+      ],
+      "date": "Dec 2026",
+      "problem": "A simple question like “What can I get for $20?” can send a staff member searching through price lists, stock records and old messages. While the team checks, the customer waits. If someone else takes over, the customer may have to start again.",
+      "solution": "I connected website chat to each organization’s documents, catalog and inbox. The assistant searches the relevant records and checks current prices and stock before recommending an option. Staff can join the same conversation, review the history and pick up where the assistant left off.",
+      "features": "Bilingual support: Customers can switch between Somali and English in the same chat.\nBusiness knowledge: Teams upload Word documents and Excel catalogs to keep answers aligned with their policies and prices.\nRecommendations: The assistant checks available items against a customer’s preferences and budget.\nOrder approval: Customers review the total and confirm their details before the assistant creates a pending order for staff.\nHuman handoff: Staff can take over a conversation, reply in the same thread and return it to the assistant.\nSeparate workspaces: Each organization manages its own customers, documents, conversations and usage limits.",
+      "featured": true,
+      "published": true
+    },
+    {
       "slug": "gudbi",
       "title": "GUDBI",
       "subtitle": "Delivery management and live GPS tracking for businesses",

@@ -41,7 +41,7 @@ export function ProjectCard({ p, index }: { p: Project; index: number }) {
               <a className="pcard__pill" href={live} target="_blank" rel="noopener"><GlobeIcon />Website</a>
             )}
             {repo && (
-              <a className="pcard__pill" href={`https://github.com/${repo}`} target="_blank" rel="noopener"><GithubIcon />Source</a>
+              <a className="pcard__pill" href={`https://github.com/${repo}`} target="_blank" rel="noopener"><GithubIcon />{repo.includes("/tree/") ? "GitHub" : "Source"}</a>
             )}
           </div>
         )}

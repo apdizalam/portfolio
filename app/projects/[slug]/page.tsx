@@ -32,12 +32,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (!project) notFound();
 
   const repo = repoPath(project.repo);
-  const readme = repo ? await getProjectReadme(repo) : null;
+  const isProjectGuide = repo.includes("/tree/");
+  const readme = repo && !isProjectGuide ? await getProjectReadme(repo) : null;
   const shots = readme?.groups.reduce((n, g) => n + g.images.length, 0) || 0;
   const cover = safeUrl(project.image_url);
   const live = safeUrl(project.live);
   const showcase = safeUrl(project.showcase_url);
-  const videoShowcase = project.slug === "gudbi" && /^https:\/\//i.test(showcase) && /\.mp4(?:\?|$)/i.test(showcase) ? showcase : null;
+  const videoShowcase = /\.mp4(?:\?|$)/i.test(showcase) ? showcase : null;
   const features = parseFeatures(project.features || "");
   const gudbiGallery = `> Design concepts illustrating the intended experience; messaging and AI are planned.
  /assets/projects/gudbi/gudbi-launch-screen.webp | Launch screen | GUDBI's navy and orange brand identity.
@@ -73,11 +74,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             )}
             {live && /^https?:/.test(live) && (
               <a className={`btn ${detailed && isHttps(project.app_link) ? "btn--outline" : "btn--solid"}`} href={live} target="_blank" rel="noopener">
-                {detailed ? "Visit Project Website" : "Live Demo"} <span aria-hidden="true">→</span>
+                {detailed && !isProjectGuide ? "Visit Project Website" : "Live Demo"} <span aria-hidden="true">→</span>
               </a>
             )}
             {repo && (
-              <a className="btn btn--outline" href={`https://github.com/${repo}`} target="_blank" rel="noopener"><GithubIcon /> View Code</a>
+              <a className="btn btn--outline" href={`https://github.com/${repo}`} target="_blank" rel="noopener"><GithubIcon /> {isProjectGuide ? "View on GitHub" : "View Code"}</a>
             )}
             {!detailed && isHttps(project.app_link) && (
               <a className="btn btn--outline" href={project.app_link} target="_blank" rel="noopener"><PhoneIcon /> Mobile App</a>
@@ -205,10 +206,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </p>
         )}
         {videoShowcase && (
-          <section className="section" aria-labelledby="gudbi-video-title">
-            <h2 className="section__title" id="gudbi-video-title">GUDBI in Action</h2>
-            <p className="screens__note">Watch the 90-second product concept showcasing delivery workflows, real-time tracking and AI-assisted logistics.</p>
-            <video controls playsInline preload="metadata" aria-label="GUDBI product walkthrough" style={{ width: "100%", maxHeight: "70vh", borderRadius: "16px", background: "#06143d" }}>
+          <section className="section" aria-labelledby="project-video-title">
+            <h2 className="section__title" id="project-video-title">{project.title} in Action</h2>
+            {project.slug === "gudbi" && <p className="screens__note">Watch the 90-second product concept showcasing delivery workflows, real-time tracking and AI-assisted logistics.</p>}
+            <video controls playsInline preload="metadata" poster={cover || undefined} aria-label={`${project.title} product walkthrough`} style={{ width: "100%", maxHeight: "70vh", borderRadius: "16px", background: "#06143d" }}>
               <source src={videoShowcase} type="video/mp4" />
               Your browser does not support video playback.
             </video>
