@@ -71,7 +71,13 @@ describe("Project pages (direct URL access)", () => {
 describe("Category groups", () => {
   it("classifies the real projects", () => {
     expect(projectGroups(kobaniq)).toEqual(["applications"]);
-    expect(projectGroups(shaba)).toEqual(["applications"]);   // "Web App" is an application, not a website
+    expect(projectGroups(shaba)).toEqual(["applications", "websites"]);
+    const xalli = make({ slug: "xalli-ai", categories: ["Full-stack", "AI", "Web App"] });
+    expect(projectGroups(xalli)).toEqual(["websites"]);
+    const projects = [xalli, kobaniq, shaba, tayonx];
+    expect(filterByGroup(projects, "applications")).toEqual([kobaniq, shaba]);
+    expect(filterByGroup(projects, "websites")).toEqual([xalli, shaba, tayonx]);
+    expect(filterByGroup(projects, "all")).toEqual(projects);
     expect(projectGroups(tayonx)).toEqual(["websites"]);
   });
 

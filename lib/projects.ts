@@ -28,20 +28,19 @@ export function findPublicProject<T extends Project>(projects: T[], slug: string
 }
 
 // ---------------------------------------------------------------- categories
-// Visitors filter by two groups. A project's free-text categories ("Web App", "Website",
-// "Mobile App", "Landing page"…) are matched by whole words, so "Website" and "Web App"
-// are never confused and a project with both kinds appears in both filters.
+// Web apps belong under Web. A separate Mobile App category also adds the project to Apps.
 
 export type ProjectGroup = "applications" | "websites";
 
 export const PROJECT_FILTERS: { id: "all" | ProjectGroup; label: string }[] = [
   { id: "all", label: "All" },
-  { id: "applications", label: "Applications" },
-  { id: "websites", label: "Websites" },
+  { id: "applications", label: "Apps" },
+  { id: "websites", label: "Web" },
 ];
 
-const APP_WORDS = new Set(["app", "apps", "application", "applications", "mobile", "android", "ios", "desktop", "pwa", "saas", "dashboard"]);
-const SITE_WORDS = new Set(["website", "websites", "site", "sites", "webpage", "webpages", "landing", "blog", "portfolio", "ecommerce"]);
+const APP_WORDS = new Set(["app", "apps", "application", "applications"]);
+const NATIVE_WORDS = new Set(["mobile", "android", "ios", "desktop", "native"]);
+const SITE_WORDS = new Set(["web", "pwa", "saas", "dashboard", "website", "websites", "site", "sites", "webpage", "webpages", "landing", "blog", "portfolio", "ecommerce"]);
 
 const words = (category: string) =>
   category
@@ -54,9 +53,11 @@ const words = (category: string) =>
 export function projectGroups(p: Pick<Project, "categories">): ProjectGroup[] {
   const found = new Set<ProjectGroup>();
   for (const c of p.categories || []) {
-    for (const w of words(c)) {
-      if (APP_WORDS.has(w)) found.add("applications");
-      if (SITE_WORDS.has(w)) found.add("websites");
+    const tokens = words(c);
+    const web = tokens.some((word) => SITE_WORDS.has(word));
+    if (web) found.add("websites");
+    if (tokens.some((word) => NATIVE_WORDS.has(word)) || (!web && tokens.some((word) => APP_WORDS.has(word)))) {
+      found.add("applications");
     }
   }
   return (["applications", "websites"] as const).filter((g) => found.has(g));

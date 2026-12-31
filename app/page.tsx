@@ -8,7 +8,7 @@ import Hero from "@/components/Hero";
 import RichText from "@/components/RichText";
 import GitHubActivity from "@/components/GitHubActivity";
 import TechStack from "@/components/TechStack";
-import ProjectsGrid from "@/components/ProjectsGrid";
+import ProjectsFilter from "@/components/ProjectsFilter";
 import ContactForm from "@/components/ContactForm";
 import BottomNav from "@/components/BottomNav";
 import ExperienceTimeline from "@/components/ExperienceTimeline";
@@ -99,7 +99,7 @@ async function Portfolio() {
 
         <Reveal id="projects" className="section">
           <h2 className="section__title">Featured Projects</h2>
-          <ProjectsGrid projects={projects} />
+          <ProjectsFilter projects={projects} />
           {allCount > projects.length && (
             <p style={{ marginTop: 16, textAlign: "center" }}>
               <Link href="/projects" className="btn btn--outline">View all {allCount} projects <span aria-hidden="true">→</span></Link>
