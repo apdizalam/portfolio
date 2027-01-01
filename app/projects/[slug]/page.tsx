@@ -39,7 +39,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const shots = readme?.groups.reduce((n, g) => n + g.images.length, 0) || 0;
   const cover = safeUrl(project.image_url);
   const live = safeUrl(project.live);
-  const showcase = safeUrl(project.showcase_url);
+  const isGudbi = project.slug === "gudbi";
+  const showcase = isGudbi ? "/assets/projects/gudbi/tracking.mp4" : safeUrl(project.showcase_url);
   const videoShowcase = /\.mp4(?:\?|$)/i.test(showcase) ? showcase : null;
   const features = parseFeatures(project.features || "");
   const gudbiGallery = `> Design concepts illustrating the intended experience; messaging and AI are planned.
@@ -54,12 +55,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const detailed = Boolean(showcase || screens.length || project.problem || project.solution || features.length);
   const steps = (project.app_note || "Open this link on your phone and tap Install.").split("\n").map((s) => s.trim()).filter(Boolean);
 
-  const showVideoFirst = project.slug === "xalli-ai";
+  const showVideoFirst = isGudbi || project.slug === "xalli-ai";
   const videoSection = videoShowcase && (
     <section className="section" aria-labelledby="project-video-title">
       <h2 className="section__title" id="project-video-title">{project.title} in Action</h2>
-      {project.slug === "gudbi" && <p className="screens__note">Watch the 90-second product concept showcasing delivery workflows, real-time tracking and AI-assisted logistics.</p>}
-      <video controls playsInline preload="metadata" poster={cover || undefined} aria-label={`${project.title} product walkthrough`} style={{ width: "100%", maxHeight: "70vh", borderRadius: "16px", background: "#06143d" }}>
+      {isGudbi && <p className="screens__note">Follow a delivery from an XALLI AI order to live tracking with GUDBI · 25 seconds</p>}
+      <video controls playsInline preload="metadata" poster={isGudbi ? "/assets/projects/gudbi/tracking.webp" : cover || undefined} aria-label={`${project.title} product walkthrough`} style={{ width: "100%", maxHeight: "70vh", borderRadius: "16px", background: "#06143d" }}>
         <source src={videoShowcase} type="video/mp4" />
         Your browser does not support video playback.
       </video>
