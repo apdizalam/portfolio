@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import PortfolioSkeleton, { ActivitySkeleton } from "@/components/PortfolioSkeleton";
-import { getContent, getContributions, getFeaturedProjects, getPublishedProjects } from "@/lib/data";
-import Link from "next/link";
+import { getContent, getContributions, getFeaturedProjects } from "@/lib/data";
 import { GITHUB_USER, isHttps } from "@/lib/utils";
 import Reveal from "@/components/Reveal";
 import Hero from "@/components/Hero";
@@ -56,7 +55,6 @@ async function Portfolio() {
     /^raad\s+technology$/i.test(item.company?.trim() ?? "")
   );
   const projects = await getFeaturedProjects();
-  const allCount = (await getPublishedProjects()).length;
 
 
   return (
@@ -99,12 +97,7 @@ async function Portfolio() {
 
         <Reveal id="projects" className="section">
           <h2 className="section__title">Featured Projects</h2>
-          <ProjectsFilter projects={projects} />
-          {allCount > projects.length && (
-            <p style={{ marginTop: 16, textAlign: "center" }}>
-              <Link href="/projects" className="btn btn--outline">View all {allCount} projects <span aria-hidden="true">→</span></Link>
-            </p>
-          )}
+          <ProjectsFilter projects={projects} carousel />
         </Reveal>
 
         <Reveal id="contact" className="section contact-section">

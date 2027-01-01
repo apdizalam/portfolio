@@ -2,20 +2,21 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Project } from "@/lib/types";
 import { PROJECT_FILTERS, filterByGroup, parseGroup, projectGroups, type ProjectGroup } from "@/lib/projects";
+import ProjectCarousel from "./ProjectCarousel";
 import ProjectsGrid from "./ProjectsGrid";
 
 // Category filter for the public Projects page. The list it receives is already
 // published-only (filtered on the server), so the filter can never show unpublished work.
-export default function ProjectsFilter({ projects }: { projects: Project[] }) {
+export default function ProjectsFilter({ projects, carousel = false }: { projects: Project[]; carousel?: boolean }) {
   const [group, setGroup] = useState<"all" | ProjectGroup>("all");
 
-  // ?category=applications|websites makes a filtered view shareable
+  // ?category=applications|websites|ai makes a filtered view shareable
   useEffect(() => {
     setGroup(parseGroup(new URLSearchParams(window.location.search).get("category")));
   }, []);
 
   const counts = useMemo(() => {
-    const c = { all: projects.length, applications: 0, websites: 0 };
+    const c = { all: projects.length, applications: 0, websites: 0, ai: 0 };
     projects.forEach((p) => projectGroups(p).forEach((g) => (c[g] += 1)));
     return c;
   }, [projects]);
@@ -30,8 +31,7 @@ export default function ProjectsFilter({ projects }: { projects: Project[] }) {
     window.history.replaceState(null, "", url.toString());
   }
 
-  return (
-    <>
+  const filters = (
       <div className="pfilter" role="group" aria-label="Filter projects by category">
         {PROJECT_FILTERS.map((f) => (
           <button
@@ -45,6 +45,15 @@ export default function ProjectsFilter({ projects }: { projects: Project[] }) {
           </button>
         ))}
       </div>
+  );
+
+  if (carousel && shown.length) {
+    return <ProjectCarousel projects={shown} filters={filters} group={group} />;
+  }
+
+  return (
+    <>
+      {filters}
       <p className="sr-only" role="status" aria-live="polite">
         Showing {shown.length} {shown.length === 1 ? "project" : "projects"}
       </p>

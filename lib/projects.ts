@@ -30,12 +30,13 @@ export function findPublicProject<T extends Project>(projects: T[], slug: string
 // ---------------------------------------------------------------- categories
 // Web apps belong under Web. A separate Mobile App category also adds the project to Apps.
 
-export type ProjectGroup = "applications" | "websites";
+export type ProjectGroup = "applications" | "websites" | "ai";
 
 export const PROJECT_FILTERS: { id: "all" | ProjectGroup; label: string }[] = [
   { id: "all", label: "All" },
   { id: "applications", label: "Apps" },
   { id: "websites", label: "Web" },
+  { id: "ai", label: "AI" },
 ];
 
 const APP_WORDS = new Set(["app", "apps", "application", "applications"]);
@@ -49,8 +50,8 @@ const words = (category: string) =>
     .split(/[^a-z0-9]+/)
     .filter(Boolean);
 
-/** Which visitor-facing groups a project belongs to (can be none, one or both). */
-export function projectGroups(p: Pick<Project, "categories">): ProjectGroup[] {
+/** Which visitor-facing groups a project belongs to. */
+export function projectGroups(p: Pick<Project, "categories"> & Partial<Pick<Project, "tags">>): ProjectGroup[] {
   const found = new Set<ProjectGroup>();
   for (const c of p.categories || []) {
     const tokens = words(c);
@@ -60,7 +61,8 @@ export function projectGroups(p: Pick<Project, "categories">): ProjectGroup[] {
       found.add("applications");
     }
   }
-  return (["applications", "websites"] as const).filter((g) => found.has(g));
+  if ([...(p.categories || []), ...(p.tags || [])].some(item => /\b(ai|artificial intelligence|gemini|openai|llm)\b/i.test(item))) found.add("ai");
+  return (["applications", "websites", "ai"] as const).filter((g) => found.has(g));
 }
 
 /** Filter a list for the Projects page. "all" keeps everything. */
@@ -70,7 +72,7 @@ export function filterByGroup<T extends Project>(projects: T[], group: "all" | P
 }
 
 export function parseGroup(value: string | null | undefined): "all" | ProjectGroup {
-  return value === "applications" || value === "websites" ? value : "all";
+  return value === "applications" || value === "websites" || value === "ai" ? value : "all";
 }
 
 // ---------------------------------------------------------------- gallery

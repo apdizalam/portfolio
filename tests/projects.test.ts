@@ -70,10 +70,10 @@ describe("Project pages (direct URL access)", () => {
 
 describe("Category groups", () => {
   it("classifies the real projects", () => {
-    expect(projectGroups(kobaniq)).toEqual(["applications"]);
+    expect(projectGroups(kobaniq)).toEqual(["applications", "ai"]);
     expect(projectGroups(shaba)).toEqual(["applications", "websites"]);
     const xalli = make({ slug: "xalli-ai", categories: ["Full-stack", "AI", "Web App"] });
-    expect(projectGroups(xalli)).toEqual(["websites"]);
+    expect(projectGroups(xalli)).toEqual(["websites", "ai"]);
     const projects = [xalli, kobaniq, shaba, tayonx];
     expect(filterByGroup(projects, "applications")).toEqual([kobaniq, shaba]);
     expect(filterByGroup(projects, "websites")).toEqual([xalli, shaba, tayonx]);
@@ -95,7 +95,7 @@ describe("Category groups", () => {
   });
 
   it("projects with no matching category stay in All only", () => {
-    const other = make({ categories: ["AI", "Full-stack"] });
+    const other = make({ categories: ["Automation", "Full-stack"] });
     expect(projectGroups(other)).toEqual([]);
     expect(filterByGroup([other], "all")).toHaveLength(1);
     expect(filterByGroup([other], "applications")).toHaveLength(0);
@@ -118,6 +118,13 @@ describe("Category groups", () => {
     expect(parseGroup("applications")).toBe("applications");
     expect(parseGroup("anything-else")).toBe("all");
     expect(parseGroup(null)).toBe("all");
+  });
+
+  it("finds AI categories and model tags without matching parts of words", () => {
+    const gudbi = make({ tags: ["Google Gemini"], categories: ["Web App", "Mobile App"] });
+    const other = make({ tags: ["Tailwind CSS"], categories: ["Retail"] });
+    expect(filterByGroup([kobaniq, gudbi, shaba, other], "ai")).toEqual([kobaniq, gudbi]);
+    expect(parseGroup("ai")).toBe("ai");
   });
 
   it("does not change the stored categories", () => {
