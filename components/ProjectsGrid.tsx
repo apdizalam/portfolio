@@ -1,4 +1,5 @@
 "use client";
+import { projectSummary } from "@/lib/project-summary";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "motion/react";
@@ -7,6 +8,7 @@ import { repoPath, safeUrl } from "@/lib/utils";
 import { ArrowUpRight, GithubIcon, GlobeIcon } from "./Icons";
 
 export function ProjectCard({ p, index }: { p: Project; index: number }) {
+  const summary = projectSummary(p);
   const router = useRouter();
   const reduce = useReducedMotion();
   const href = `/projects/${p.slug}`;
@@ -60,9 +62,10 @@ export function ProjectCard({ p, index }: { p: Project; index: number }) {
           </div>
           <Link href={href} className="pcard__arrow" aria-label={`Open ${p.title}`}><ArrowUpRight /></Link>
         </div>
-        {p.summary && <p className="pcard__desc">{p.summary}</p>}
+        {summary && <p className="pcard__desc">{summary}</p>}
         {p.tags?.length > 0 && (
           <div className="pcard__stack">
+            <span className="pcard__stack-label">Tech stack</span>
             {p.tags.map((t) => <span key={t} className="pcard__tech">{t}</span>)}
           </div>
         )}

@@ -27,8 +27,6 @@
 .featured-rail .pcard__title { font-size: 18px; }
 .featured-rail .pcard__date, .featured-rail .pcard__badges { display: none; }
 .featured-rail .pcard__desc { font-size: 13px; line-height: 1.55; color: var(--muted); }
-.featured-rail .pcard__stack { padding-top: 10px; border-top: 1px solid var(--p-border); }
-.featured-rail .pcard__stack::before { content: "Tech stack"; width: 100%; color: var(--p-accent); font-weight: 600; font-size: 12px; margin-bottom: 2px; }
 .featured-rail .pcard__tech { background: var(--p-card-2); height: 21px; padding: 0 6px; }
 .featured-rail__dots { gap: 0; }
 .featured-rail__dots button { border: none; padding: 0 6px; min-width: 24px; height: 36px; background: transparent; cursor: pointer; }

@@ -1,3 +1,4 @@
+import { projectSummary } from "@/lib/project-summary";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProject, getPublishedProjects } from "@/lib/data";
@@ -23,7 +24,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const p = await getProject(slug);
-  return p ? { title: `${p.title} — Abdisalam Mohamed Muhumed`, description: p.summary } : { title: "Project not found" };
+  return p ? { title: `${p.title} — Abdisalam Mohamed Muhumed`, description: projectSummary(p) || undefined } : { title: "Project not found" };
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -31,6 +32,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const project = await getProject(slug);
   if (!project) notFound();
 
+  const summary = projectSummary(project);
   const repo = repoPath(project.repo);
   const isProjectGuide = repo.includes("/tree/");
   const readme = repo && !isProjectGuide ? await getProjectReadme(repo) : null;
@@ -64,7 +66,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           {(showcase || screens.length > 0) && project.categories.length > 0 && <p className="pd-eyebrow">{project.categories.join(" · ")}</p>}
           <h1 className="pd-title">{project.title}</h1>
           {project.subtitle && <p className="pd-subtitle">{project.subtitle}</p>}
-          {project.summary && <p className="pd-summary">{project.summary}</p>}
+          {summary && <p className="pd-summary">{summary}</p>}
           {!detailed && project.tags.length > 0 && (
             <ul className="pd-tags">{project.tags.map((t) => <li key={t}>{t}</li>)}</ul>
           )}
@@ -177,7 +179,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               {readme?.overview ? (
                 <div dangerouslySetInnerHTML={{ __html: readme.overview }} />
               ) : (
-                <RichText text={project.summary || ""} />
+                <RichText text={summary || ""} />
               )}
             </article>
           </section>

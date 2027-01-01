@@ -6,14 +6,6 @@ import type { Project } from "@/lib/types";
 import { ProjectCard } from "./ProjectsGrid";
 import "./project-carousel.css";
 
-const intros: Record<string, string> = {
-  "xalli-ai": "XALLI AI uses company data to answer questions in Somali and English, check stock, prepare orders for approval and hand conversations to staff.",
-  kobaniq: "KOBANIQ helps job seekers in Somaliland assess their skills, find relevant roles and prepare for interviews with AI feedback on their CVs.",
-  "shaba-billing-system": "Shaba brings meter readings, billing and payments into one workflow. Staff manage accounts online while customers check bills on their phones.",
-  tayonx: "Tayonx connects shoppers with verified cargo companies so they can buy goods abroad and arrange shipping through one marketplace.",
-  gudbi: "GUDBI helps dispatchers in Borama interpret local addresses with AI, assign drivers and share live GPS updates with customers.",
-};
-
 const pad = (value: number) => String(value).padStart(2, "0");
 
 export default function ProjectCarousel({ projects, filters, group }: {
@@ -74,7 +66,7 @@ export default function ProjectCarousel({ projects, filters, group }: {
           }
         }}>
         {projects.map((p, i) => (
-          <ProjectCard key={p.id} p={{ ...p, summary: intros[p.slug] || p.summary }} index={i} />
+          <ProjectCard key={p.id} p={p} index={i} />
         ))}
       </div>
       <div className="featured-rail__bottom">

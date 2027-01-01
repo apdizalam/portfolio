@@ -1122,8 +1122,9 @@ button.btn { cursor: pointer; font-family: inherit; }
 }
 .pcard__arrow svg { width: 16px; height: 16px; }
 .pcard:hover .pcard__arrow { color: var(--p-accent); background: rgba(37, 217, 189, 0.1); transform: translate(2px, -2px); }
-.pcard__desc { flex: 1; font-size: 12.5px; line-height: 1.65; color: var(--p-muted); }
-.pcard__stack { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; }
+.pcard__desc { margin: 0; font-size: 12.5px; line-height: 1.65; color: var(--p-muted); }
+.pcard__stack { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 0; padding-top: 10px; border-top: 1px solid var(--p-border); }
+.pcard__stack-label { width: 100%; color: var(--p-accent); font-weight: 600; font-size: 12px; margin-bottom: 2px; }
 .pcard__tech {
   display: inline-flex;
   align-items: center;
