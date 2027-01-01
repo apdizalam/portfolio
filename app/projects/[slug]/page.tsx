@@ -54,6 +54,18 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const detailed = Boolean(showcase || screens.length || project.problem || project.solution || features.length);
   const steps = (project.app_note || "Open this link on your phone and tap Install.").split("\n").map((s) => s.trim()).filter(Boolean);
 
+  const showVideoFirst = project.slug === "xalli-ai";
+  const videoSection = videoShowcase && (
+    <section className="section" aria-labelledby="project-video-title">
+      <h2 className="section__title" id="project-video-title">{project.title} in Action</h2>
+      {project.slug === "gudbi" && <p className="screens__note">Watch the 90-second product concept showcasing delivery workflows, real-time tracking and AI-assisted logistics.</p>}
+      <video controls playsInline preload="metadata" poster={cover || undefined} aria-label={`${project.title} product walkthrough`} style={{ width: "100%", maxHeight: "70vh", borderRadius: "16px", background: "#06143d" }}>
+        <source src={videoShowcase} type="video/mp4" />
+        Your browser does not support video playback.
+      </video>
+    </section>
+  );
+
   return (
     <>
       <main id="main">
@@ -87,6 +99,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             )}
           </div>
         </section>
+
+        {showVideoFirst && videoSection}
 
         {showcase && !videoShowcase && (
           <section className="section" aria-label={`${project.title} app screens`}>
@@ -207,16 +221,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <a href={`https://github.com/${repo}#readme`} target="_blank" rel="noopener">Read the full README on GitHub →</a>
           </p>
         )}
-        {videoShowcase && (
-          <section className="section" aria-labelledby="project-video-title">
-            <h2 className="section__title" id="project-video-title">{project.title} in Action</h2>
-            {project.slug === "gudbi" && <p className="screens__note">Watch the 90-second product concept showcasing delivery workflows, real-time tracking and AI-assisted logistics.</p>}
-            <video controls playsInline preload="metadata" poster={cover || undefined} aria-label={`${project.title} product walkthrough`} style={{ width: "100%", maxHeight: "70vh", borderRadius: "16px", background: "#06143d" }}>
-              <source src={videoShowcase} type="video/mp4" />
-              Your browser does not support video playback.
-            </video>
-          </section>
-        )}
+        {!showVideoFirst && videoSection}
       </main>
       <BottomNav />
     </>
