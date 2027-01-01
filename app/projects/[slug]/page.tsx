@@ -40,7 +40,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const cover = safeUrl(project.image_url);
   const live = safeUrl(project.live);
   const isGudbi = project.slug === "gudbi";
-  const showcase = isGudbi ? "/assets/projects/gudbi/tracking.mp4" : safeUrl(project.showcase_url);
+  const showcase = isGudbi ? "/assets/projects/gudbi/overview-90s.mp4" : safeUrl(project.showcase_url);
   const videoShowcase = /\.mp4(?:\?|$)/i.test(showcase) ? showcase : null;
   const features = parseFeatures(project.features || "");
   const gudbiGallery = `> Design concepts illustrating the intended experience; messaging and AI are planned.
@@ -59,8 +59,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const videoSection = videoShowcase && (
     <section className="section" aria-labelledby="project-video-title">
       <h2 className="section__title" id="project-video-title">{project.title} in Action</h2>
-      {isGudbi && <p className="screens__note">Follow a delivery from an XALLI AI order to live tracking with GUDBI · 25 seconds</p>}
-      <video controls playsInline preload="metadata" poster={isGudbi ? "/assets/projects/gudbi/tracking.webp" : cover || undefined} aria-label={`${project.title} product walkthrough`} style={{ width: "100%", maxHeight: "70vh", borderRadius: "16px", background: "#06143d" }}>
+      {isGudbi && <p className="screens__note">See how GUDBI handles delivery requests, driver assignments, live tracking and delivery confirmation · 90 seconds</p>}
+      <video controls playsInline preload="metadata" poster={isGudbi ? "/assets/projects/gudbi/overview-90s.webp" : cover || undefined} aria-label={`${project.title} product walkthrough`} style={{ width: "100%", maxHeight: "70vh", borderRadius: "16px", background: "#06143d", ...(isGudbi ? { display: "block", aspectRatio: "9 / 16", maxWidth: "39.375vh", marginInline: "auto" } : {}) }}>
         <source src={videoShowcase} type="video/mp4" />
         Your browser does not support video playback.
       </video>
