@@ -3,7 +3,7 @@ const intros: Record<string, string> = {
   kobaniq: "KOBANIQ helps job seekers in Somaliland assess their skills, find relevant roles and prepare for interviews with AI feedback on their CVs.",
   "shaba-billing-system": "Shaba brings meter readings, billing and payments into one workflow. Staff manage accounts online while customers check bills on their phones.",
   tayonx: "Tayonx helps shoppers buy goods abroad. They can request quotes, compare offers from verified cargo companies and track shipments to delivery.",
-  gudbi: "GUDBI helps dispatchers in Borama interpret local addresses with AI, assign drivers and share live GPS updates with customers.",
+  gudbi: "I built GUDBI to connect dispatch teams, drivers and customers. Businesses assign deliveries, drivers update each stop and customers track their parcels live.",
 };
 
 export function projectSummary(project: { slug: string; summary?: string | null }) {

@@ -29,8 +29,21 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const project = await getProject(slug);
-  if (!project) notFound();
+  const record = await getProject(slug);
+  if (!record) notFound();
+  const project = record.slug === "gudbi" ? {
+    ...record,
+    subtitle: "Delivery dispatch and live tracking for businesses in Borama",
+    problem: "In Borama, customers often describe a destination by a nearby landmark. When delivery details are scattered across calls and messages, dispatchers have to call the driver again just to answer one question: Where is my parcel?",
+    solution: "I built GUDBI to give dispatchers, drivers and customers a shared view of each delivery. A dispatcher assigns the pickup, the driver updates the status from a phone, and the customer follows the route on a live map.",
+    features: [
+      "Dispatch dashboard: Assign a driver and see which deliveries are waiting for pickup or already on the road.",
+      "Driver app: Drivers sign in with a company account, accept assignments and record each pickup and drop-off.",
+      "Live GPS tracking: Customers can see the driver’s position, the road route and the estimated time of arrival.",
+      "Delivery history: Review how a parcel moved from assignment to delivery without searching through messages.",
+      "Company workspaces: Each business manages its own drivers, customers and delivery records.",
+    ].join("\n"),
+  } : record;
 
   const summary = projectSummary(project);
   const repo = repoPath(project.repo);
@@ -40,15 +53,15 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const cover = safeUrl(project.image_url);
   const live = safeUrl(project.live);
   const isGudbi = project.slug === "gudbi";
-  const showcase = isGudbi ? "/assets/projects/gudbi/overview-90s.mp4" : safeUrl(project.showcase_url);
+  const showcase = isGudbi ? "/assets/projects/gudbi/overview-90s.mp4?v=f0b2c110" : safeUrl(project.showcase_url);
   const videoShowcase = /\.mp4(?:\?|$)/i.test(showcase) ? showcase : null;
   const features = parseFeatures(project.features || "");
-  const gudbiGallery = `> Design concepts illustrating the intended experience; messaging and AI are planned.
- /assets/projects/gudbi/gudbi-launch-screen.webp | Launch screen | GUDBI's navy and orange brand identity.
- /assets/projects/gudbi/gudbi-onboarding-somali.webp | Somali onboarding | Three steps introduce the delivery and tracking experience.
- /assets/projects/gudbi/gudbi-onboarding-to-home.webp | Customer home | Active deliveries and quick access to tracking.
- /assets/projects/gudbi/gudbi-home-live-tracking.webp | Live tracking | Road routes, driver location, remaining distance and estimated arrival.
- /assets/projects/gudbi/gudbi-customer-driver-journey.webp | Customer and driver journey | The intended workflow, including company-issued driver accounts and planned chat.`;
+  const gudbiGallery = `> Follow a parcel across the customer and driver apps.
+ /assets/projects/gudbi/gudbi-launch-screen.webp | Launch screen | The first screen customers and drivers see when they open GUDBI.
+ /assets/projects/gudbi/gudbi-onboarding-somali.webp | Somali onboarding | A three-step introduction to tracking a delivery in Somali.
+ /assets/projects/gudbi/gudbi-onboarding-to-home.webp | Customer home | Open an active delivery to check its status and follow the driver.
+ /assets/projects/gudbi/gudbi-home-live-tracking.webp | Live tracking | See the driver’s location, remaining distance and estimated arrival time.
+ /assets/projects/gudbi/gudbi-customer-driver-journey.webp | Customer and driver journey | One delivery from two perspectives: the driver handling the pickup and the customer awaiting the parcel.`;
   const gallery = project.slug === "gudbi" ? gudbiGallery : project.gallery;
   const screens = parseGallery(gallery).filter((s) => safeUrl(s.src));
   const screensNote = galleryNote(gallery);
@@ -59,7 +72,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const videoSection = videoShowcase && (
     <section className="section" aria-labelledby="project-video-title">
       <h2 className="section__title" id="project-video-title">{project.title} in Action</h2>
-      {isGudbi && <p className="screens__note">See how GUDBI handles delivery requests, driver assignments, live tracking and delivery confirmation · 90 seconds</p>}
+      {isGudbi && <p className="screens__note">Follow parcel #104 from Borama Regional Hospital to Amoud University · 90 seconds</p>}
       <video controls playsInline preload="metadata" poster={isGudbi ? "/assets/projects/gudbi/overview-90s.webp" : cover || undefined} aria-label={`${project.title} product walkthrough`} style={{ width: "100%", maxHeight: "70vh", borderRadius: "16px", background: "#06143d", ...(isGudbi ? { display: "block", aspectRatio: "9 / 16", maxWidth: "39.375vh", marginInline: "auto" } : {}) }}>
         <source src={videoShowcase} type="video/mp4" />
         Your browser does not support video playback.
